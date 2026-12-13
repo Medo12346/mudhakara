@@ -1997,7 +1997,8 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       var p = document.getElementById('achStripP');
       if(near){
         var left = near.d.target - near.cur;
-        p.innerHTML = 'فاضل <b>' + word(left, near.d.unit[0], near.d.unit[1], near.d.unit[2], near.d.unit[3]) + '</b> على شارة «' + near.d.name + '»';
+        p.innerHTML = 'فاضل <b>' + word(left, near.d.unit[0], near.d.unit[1], near.d.unit[2], near.d.unit[3]) + '</b> على شارة «' + near.d.name + '» · '
+          + ar(Math.min(near.cur, near.d.target)) + ' من ' + ar(near.d.target);
       } else {
         p.innerHTML = 'فتحت كل الشارات. خلصت اللي وراك.';
       }
