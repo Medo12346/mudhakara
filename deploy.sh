@@ -2,6 +2,7 @@
 # One-step deploy to GitHub Pages. Needs a GitHub token (repo + workflow scope).
 #   GITHUB_TOKEN=... ./deploy.sh
 set -euo pipefail
+DESCRIPTION="${DESCRIPTION:-مذاكرة}"
 TOKEN="${GITHUB_TOKEN:?set GITHUB_TOKEN}"
 OWNER="${GITHUB_OWNER:-Medo12346}"
 REPO="${GITHUB_REPO:-mudhakara}"
@@ -13,22 +14,19 @@ curl -sS "${hdr[@]}" "$API/user" -o /tmp/gh-user.json -w 'user http %{http_code}
 python3 - <<'PY'
 import json
 try:
-    d=json.load(open('/tmp/gh-user.json'))
-    print('login:', d.get('login'), '| message:', d.get('message',''))
+    d = json.load(open('/tmp/gh-user.json'))
+    print('login:', d.get('login'), '| message:', d.get('message', ''))
 except Exception as e:
     print('user read failed', e)
 PY
 
-echo "== create repo (ignored if it exists)"
+echo "== create repo (ignored if it already exists)"
 curl -sS "${hdr[@]}" -X POST "$API/user/repos" \
-  -d "{\"name\":\"$REPO\",\"description\":\"أذكار الصباح والمساء\",\"private\":false,\"has_issues\":false,\"has_wiki\":false}" \
+  -d "{\"name\":\"$REPO\",\"description\":\"$DESCRIPTION\",\"private\":false,\"has_issues\":false,\"has_wiki\":false}" \
   -o /tmp/gh-repo.json -w 'repo http %{http_code}\n'
 
 echo "== push"
-git remote remove origin 2>/dev/null || true
-git remote add origin "https://x-access-token:$TOKEN@github.com/$OWNER/$REPO.git"
-git push -u origin main
-git remote set-url origin "https://github.com/$OWNER/$REPO.git"
+git push "https://x-access-token:$TOKEN@github.com/$OWNER/$REPO.git" "main:main"
 
 echo "== enable Pages (GitHub Actions source)"
 curl -sS "${hdr[@]}" -X POST "$API/repos/$OWNER/$REPO/pages" -d '{"build_type":"workflow"}' -o /tmp/gh-pages.json -w 'pages http %{http_code}\n'
