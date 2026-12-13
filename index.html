@@ -429,22 +429,43 @@ const SUBJECTS = [
    note:'حصص ٧ لـ١٣، و١٤ لسه ما نزلتش. حصة ١٣ خلّصت منها جزء كبير، والباقي هيتقفل في كورس المراجعة.',
    parts:[{id:'ar-sharh',label:'شرح'},{id:'ar-hw',label:'واجب المدرّس'},{id:'ar-kayan',label:'كيان، الباكدج كاملة'},{id:'kayan-prev',label:'كيان من الحصص القديمة'}]},
   {key:'chem', icon:'flask', name:'كيميا', meta:'٣ أبواب · كل باب ٥ محاضرات',
-   note:'تلات أبواب، كل باب ٥ محاضرات، وكل محاضرة تلات مسارات. محاضرة ٦ من الباب التالت نزلت ٣ ديسمبر، وبنودها في «نزل ومستني تأكيدك».',
+   note:'تلات أبواب، كل باب ٥ محاضرات، وكل محاضرة تلات مسارات. محاضرة ٦ من الباب التالت نزلت ٣ ديسمبر.',
    parts:[{id:'chem-hw',label:'واجب المدرّس'},{id:'chem-m',label:'مندليف'},{id:'chem-t',label:'التفوق'}]},
   {key:'eng', icon:'globe', name:'إنجليزي', meta:'يونت ٦ بارت ١ نزلت ٢ ديسمبر',
    note:'يونت ٦ بارت ١ نزلت ٢ ديسمبر حسب جدولك، وحضورك مش مؤكد. يونت ٤ بارت ٢ ويونت ٥ بارت ١ خلصوا شرح وحل.',
    parts:[{id:'eng',label:'بنود الإنجليزي'}]},
   {key:'sport', icon:'dumbbell', name:'رياضة واستاتيكا', meta:'بتحلها لوحدك',
    note:'إنت بتحل الرياضة لوحدك، فمش بنزوّد فيها حصص جديدة. اللي تحت هو اللي إنت قلت عليه.',
-   parts:[{id:'sport',label:'بنود الرياضة'}]},
-  {key:'soon', icon:'clock', name:'نزل ومستني تأكيدك', meta:'مش محسوبة إنجاز',
-   note:'البنود دي نزلت أو المفروض تكون نزلت، بس محتاجة تأكيد منك، ومش محسوبة إنجاز.',
-   parts:[{id:'soon',label:'بنود مستنية تأكيدك'}]}
+   parts:[{id:'sport',label:'بنود الرياضة'}]}
 ];
 
 const ALL_IDS = SUBJECTS.flatMap(s => s.parts.map(p => p.id));
 
-const SEED = {"ar-hw": [{"id": "ar-hw-7", "title": "حصة ٧"}, {"id": "ar-hw-8", "title": "حصة ٨"}, {"id": "ar-hw-9", "title": "حصة ٩"}, {"id": "ar-hw-10", "title": "حصة ١٠"}, {"id": "ar-hw-11", "title": "حصة ١١"}, {"id": "ar-hw-12", "title": "حصة ١٢"}, {"id": "ar-hw-13", "title": "حصة ١٣", "detail": "جزء كبير خلص، والباقي في كورس المراجعة"}], "ar-kayan": [{"id": "ar-kayan-7", "title": "حصة ٧"}, {"id": "ar-kayan-8", "title": "حصة ٨"}, {"id": "ar-kayan-9", "title": "حصة ٩"}, {"id": "ar-kayan-10", "title": "حصة ١٠"}, {"id": "ar-kayan-11", "title": "حصة ١١"}, {"id": "ar-kayan-12", "title": "حصة ١٢"}, {"id": "ar-kayan-13", "title": "حصة ١٣", "detail": "جزء كبير خلص، والباقي في كورس المراجعة"}], "ar-sharh": [{"id": "ar-sharh-7", "title": "حصة ٧"}, {"id": "ar-sharh-8", "title": "حصة ٨"}, {"id": "ar-sharh-9", "title": "حصة ٩"}, {"id": "ar-sharh-10", "title": "حصة ١٠"}, {"id": "ar-sharh-11", "title": "حصة ١١"}, {"id": "ar-sharh-12", "title": "حصة ١٢"}, {"id": "ar-sharh-13", "title": "حصة ١٣", "detail": "جزء كبير خلص، والباقي في كورس المراجعة"}], "chem-hw": [{"id": "chem-hw-c1l1", "title": "باب ١ · محاضرة ١", "done": true}, {"id": "chem-hw-c1l2", "title": "باب ١ · محاضرة ٢", "done": true}, {"id": "chem-hw-c1l3", "title": "باب ١ · محاضرة ٣", "done": true}, {"id": "chem-hw-c1l4", "title": "باب ١ · محاضرة ٤", "done": true}, {"id": "chem-hw-c1l5", "title": "باب ١ · محاضرة ٥", "done": true}, {"id": "chem-hw-c2l1", "title": "باب ٢ · محاضرة ١", "done": true}, {"id": "chem-hw-c2l2", "title": "باب ٢ · محاضرة ٢", "done": true}, {"id": "chem-hw-c2l3", "title": "باب ٢ · محاضرة ٣", "done": true}, {"id": "chem-hw-c2l4", "title": "باب ٢ · محاضرة ٤"}, {"id": "chem-hw-c2l5", "title": "باب ٢ · محاضرة ٥"}, {"id": "chem-hw-c3l1", "title": "باب ٣ · محاضرة ١", "done": true}, {"id": "chem-hw-c3l2", "title": "باب ٣ · محاضرة ٢", "done": true}, {"id": "chem-hw-c3l3", "title": "باب ٣ · محاضرة ٣", "done": true}, {"id": "chem-hw-c3l4", "title": "باب ٣ · محاضرة ٤"}, {"id": "chem-hw-c3l5", "title": "باب ٣ · محاضرة ٥"}], "chem-m": [{"id": "chem-m-c1l1", "title": "باب ١ · محاضرة ١", "done": true}, {"id": "chem-m-c1l2", "title": "باب ١ · محاضرة ٢", "done": true}, {"id": "chem-m-c1l3", "title": "باب ١ · محاضرة ٣", "done": true}, {"id": "chem-m-c1l4", "title": "باب ١ · محاضرة ٤", "done": true}, {"id": "chem-m-c1l5", "title": "باب ١ · محاضرة ٥", "done": true}, {"id": "chem-m-c2l1", "title": "باب ٢ · محاضرة ١"}, {"id": "chem-m-c2l2", "title": "باب ٢ · محاضرة ٢"}, {"id": "chem-m-c2l3", "title": "باب ٢ · محاضرة ٣"}, {"id": "chem-m-c2l4", "title": "باب ٢ · محاضرة ٤"}, {"id": "chem-m-c2l5", "title": "باب ٢ · محاضرة ٥"}, {"id": "chem-m-c3l1", "title": "باب ٣ · محاضرة ١"}, {"id": "chem-m-c3l2", "title": "باب ٣ · محاضرة ٢"}, {"id": "chem-m-c3l3", "title": "باب ٣ · محاضرة ٣"}, {"id": "chem-m-c3l4", "title": "باب ٣ · محاضرة ٤"}, {"id": "chem-m-c3l5", "title": "باب ٣ · محاضرة ٥"}], "chem-t": [{"id": "chem-t-c1l1", "title": "باب ١ · محاضرة ١"}, {"id": "chem-t-c1l2", "title": "باب ١ · محاضرة ٢"}, {"id": "chem-t-c1l3", "title": "باب ١ · محاضرة ٣"}, {"id": "chem-t-c1l4", "title": "باب ١ · محاضرة ٤"}, {"id": "chem-t-c1l5", "title": "باب ١ · محاضرة ٥"}, {"id": "chem-t-c2l1", "title": "باب ٢ · محاضرة ١"}, {"id": "chem-t-c2l2", "title": "باب ٢ · محاضرة ٢"}, {"id": "chem-t-c2l3", "title": "باب ٢ · محاضرة ٣"}, {"id": "chem-t-c2l4", "title": "باب ٢ · محاضرة ٤"}, {"id": "chem-t-c2l5", "title": "باب ٢ · محاضرة ٥"}, {"id": "chem-t-c3l1", "title": "باب ٣ · محاضرة ١"}, {"id": "chem-t-c3l2", "title": "باب ٣ · محاضرة ٢"}, {"id": "chem-t-c3l3", "title": "باب ٣ · محاضرة ٣"}, {"id": "chem-t-c3l4", "title": "باب ٣ · محاضرة ٤"}, {"id": "chem-t-c3l5", "title": "باب ٣ · محاضرة ٥"}], "eng": [{"id": "eng-4p2s", "title": "يونت ٤ بارت ٢ · شرح", "done": true}, {"id": "eng-4p2q", "title": "يونت ٤ بارت ٢ · حل", "done": true}, {"id": "eng-5p1s", "title": "يونت ٥ بارت ١ · شرح", "done": true}, {"id": "eng-5p1q", "title": "يونت ٥ بارت ١ · حل", "done": true}, {"id": "eng-5p2s", "title": "يونت ٥ بارت ٢ · شرح"}, {"id": "eng-5p2q", "title": "يونت ٥ بارت ٢ · حل"}, {"id": "eng-6p1s", "title": "يونت ٦ بارت ١ · شرح", "detail": "نزلت ٢ ديسمبر، حضورك مش مؤكد"}, {"id": "eng-6p1q", "title": "يونت ٦ بارت ١ · حل", "detail": "نزلت ٢ ديسمبر، حضورك مش مؤكد"}], "kayan-prev": [{"id": "kayan-prev-6", "title": "حصة ٦", "detail": "نحو وقصة خلصوا، باقي الفروع لسه"}], "phy-ex": [{"id": "phy-ex-17", "title": "حصة ١٧"}, {"id": "phy-ex-18", "title": "حصة ١٨"}, {"id": "phy-ex-19", "title": "حصة ١٩"}, {"id": "phy-ex-20", "title": "حصة ٢٠"}, {"id": "phy-ex-21", "title": "حصة ٢١"}, {"id": "phy-ex-215", "title": "حصة ٢١٫٥"}, {"id": "phy-ex-22", "title": "حصة ٢٢"}, {"id": "phy-ex-23", "title": "حصة ٢٣"}, {"id": "phy-ex-24", "title": "حصة ٢٤"}], "phy-hw": [{"id": "phy-hw-17", "title": "حصة ١٧"}, {"id": "phy-hw-18", "title": "حصة ١٨"}, {"id": "phy-hw-19", "title": "حصة ١٩"}, {"id": "phy-hw-20", "title": "حصة ٢٠"}, {"id": "phy-hw-21", "title": "حصة ٢١"}, {"id": "phy-hw-215", "title": "حصة ٢١٫٥"}, {"id": "phy-hw-22", "title": "حصة ٢٢"}, {"id": "phy-hw-23", "title": "حصة ٢٣"}, {"id": "phy-hw-24", "title": "حصة ٢٤"}], "phy-misc": [{"id": "phy-misc-ch1", "title": "الفصل الأول · حل الامتحان", "detail": "أول ١٤ حصة مجمّعين في مهمة واحدة"}, {"id": "phy-misc-15", "title": "حصة ١٥ · حل الامتحان", "detail": "حالة الإنجاز مش مؤكدة"}, {"id": "phy-misc-16", "title": "حصة ١٦ · حل الامتحان", "detail": "حالة الإنجاز مش مؤكدة"}], "phy-sharh": [{"id": "phy-sharh-17", "title": "حصة ١٧", "done": true}, {"id": "phy-sharh-18", "title": "حصة ١٨"}, {"id": "phy-sharh-19", "title": "حصة ١٩"}, {"id": "phy-sharh-20", "title": "حصة ٢٠"}, {"id": "phy-sharh-21", "title": "حصة ٢١"}, {"id": "phy-sharh-215", "title": "حصة ٢١٫٥"}, {"id": "phy-sharh-22", "title": "حصة ٢٢"}, {"id": "phy-sharh-23", "title": "حصة ٢٣"}, {"id": "phy-sharh-24", "title": "حصة ٢٤"}], "soon": [{"id": "soon-p25s", "title": "فيزيا حصة ٢٥ · شرح", "detail": "متوقعة ١ ديسمبر، محتاجة تأكيد إنها نزلت"}, {"id": "soon-p25q", "title": "فيزيا حصة ٢٥ · واجب المدرّس", "detail": "متوقعة ١ ديسمبر، محتاجة تأكيد إنها نزلت"}, {"id": "soon-p25ex", "title": "فيزيا حصة ٢٥ · حل الامتحان", "detail": "متوقعة ١ ديسمبر، محتاجة تأكيد إنها نزلت"}, {"id": "soon-c3l6hw", "title": "كيميا باب ٣ محاضرة ٦ · واجب المدرّس", "detail": "نزلت ٣ ديسمبر، وإنجازك مش مؤكد"}, {"id": "soon-c3l6m", "title": "كيميا باب ٣ محاضرة ٦ · مندليف", "detail": "نزلت ٣ ديسمبر، وإنجازك مش مؤكد"}, {"id": "soon-c3l6t", "title": "كيميا باب ٣ محاضرة ٦ · التفوق", "detail": "نزلت ٣ ديسمبر، وإنجازك مش مؤكد"}], "sport": [{"id": "sport-7s", "title": "استاتيكا ٧ · شرح"}, {"id": "sport-7q", "title": "استاتيكا ٧ · حل"}, {"id": "sport-10hw", "title": "حصة ١٠ · واجب المدرّس (تفاضل)", "detail": "نصّه خلص الأحد ١٣ ديسمبر، والباقي لسه"}]};
+const SEED = {"ar-hw": [{"id": "ar-hw-7", "title": "حصة ٧"}, {"id": "ar-hw-8", "title": "حصة ٨"}, {"id": "ar-hw-9", "title": "حصة ٩"}, {"id": "ar-hw-10", "title": "حصة ١٠"}, {"id": "ar-hw-11", "title": "حصة ١١"}, {"id": "ar-hw-12", "title": "حصة ١٢"}, {"id": "ar-hw-13", "title": "حصة ١٣", "detail": "جزء كبير خلص، والباقي في كورس المراجعة"}], "ar-kayan": [{"id": "ar-kayan-7", "title": "حصة ٧"}, {"id": "ar-kayan-8", "title": "حصة ٨"}, {"id": "ar-kayan-9", "title": "حصة ٩"}, {"id": "ar-kayan-10", "title": "حصة ١٠"}, {"id": "ar-kayan-11", "title": "حصة ١١"}, {"id": "ar-kayan-12", "title": "حصة ١٢"}, {"id": "ar-kayan-13", "title": "حصة ١٣", "detail": "جزء كبير خلص، والباقي في كورس المراجعة"}], "ar-sharh": [{"id": "ar-sharh-7", "title": "حصة ٧"}, {"id": "ar-sharh-8", "title": "حصة ٨"}, {"id": "ar-sharh-9", "title": "حصة ٩"}, {"id": "ar-sharh-10", "title": "حصة ١٠"}, {"id": "ar-sharh-11", "title": "حصة ١١"}, {"id": "ar-sharh-12", "title": "حصة ١٢"}, {"id": "ar-sharh-13", "title": "حصة ١٣", "detail": "جزء كبير خلص، والباقي في كورس المراجعة"}], "chem-hw": [{"id": "chem-hw-c1l1", "title": "باب ١ · محاضرة ١", "done": true}, {"id": "chem-hw-c1l2", "title": "باب ١ · محاضرة ٢", "done": true}, {"id": "chem-hw-c1l3", "title": "باب ١ · محاضرة ٣", "done": true}, {"id": "chem-hw-c1l4", "title": "باب ١ · محاضرة ٤", "done": true}, {"id": "chem-hw-c1l5", "title": "باب ١ · محاضرة ٥", "done": true}, {"id": "chem-hw-c2l1", "title": "باب ٢ · محاضرة ١", "done": true}, {"id": "chem-hw-c2l2", "title": "باب ٢ · محاضرة ٢", "done": true}, {"id": "chem-hw-c2l3", "title": "باب ٢ · محاضرة ٣", "done": true}, {"id": "chem-hw-c2l4", "title": "باب ٢ · محاضرة ٤"}, {"id": "chem-hw-c2l5", "title": "باب ٢ · محاضرة ٥"}, {"id": "chem-hw-c3l1", "title": "باب ٣ · محاضرة ١", "done": true}, {"id": "chem-hw-c3l2", "title": "باب ٣ · محاضرة ٢", "done": true}, {"id": "chem-hw-c3l3", "title": "باب ٣ · محاضرة ٣", "done": true}, {"id": "chem-hw-c3l4", "title": "باب ٣ · محاضرة ٤"}, {"id": "chem-hw-c3l5", "title": "باب ٣ · محاضرة ٥"}], "chem-m": [{"id": "chem-m-c1l1", "title": "باب ١ · محاضرة ١", "done": true}, {"id": "chem-m-c1l2", "title": "باب ١ · محاضرة ٢", "done": true}, {"id": "chem-m-c1l3", "title": "باب ١ · محاضرة ٣", "done": true}, {"id": "chem-m-c1l4", "title": "باب ١ · محاضرة ٤", "done": true}, {"id": "chem-m-c1l5", "title": "باب ١ · محاضرة ٥", "done": true}, {"id": "chem-m-c2l1", "title": "باب ٢ · محاضرة ١"}, {"id": "chem-m-c2l2", "title": "باب ٢ · محاضرة ٢"}, {"id": "chem-m-c2l3", "title": "باب ٢ · محاضرة ٣"}, {"id": "chem-m-c2l4", "title": "باب ٢ · محاضرة ٤"}, {"id": "chem-m-c2l5", "title": "باب ٢ · محاضرة ٥"}, {"id": "chem-m-c3l1", "title": "باب ٣ · محاضرة ١"}, {"id": "chem-m-c3l2", "title": "باب ٣ · محاضرة ٢"}, {"id": "chem-m-c3l3", "title": "باب ٣ · محاضرة ٣"}, {"id": "chem-m-c3l4", "title": "باب ٣ · محاضرة ٤"}, {"id": "chem-m-c3l5", "title": "باب ٣ · محاضرة ٥"}], "chem-t": [{"id": "chem-t-c1l1", "title": "باب ١ · محاضرة ١"}, {"id": "chem-t-c1l2", "title": "باب ١ · محاضرة ٢"}, {"id": "chem-t-c1l3", "title": "باب ١ · محاضرة ٣"}, {"id": "chem-t-c1l4", "title": "باب ١ · محاضرة ٤"}, {"id": "chem-t-c1l5", "title": "باب ١ · محاضرة ٥"}, {"id": "chem-t-c2l1", "title": "باب ٢ · محاضرة ١"}, {"id": "chem-t-c2l2", "title": "باب ٢ · محاضرة ٢"}, {"id": "chem-t-c2l3", "title": "باب ٢ · محاضرة ٣"}, {"id": "chem-t-c2l4", "title": "باب ٢ · محاضرة ٤"}, {"id": "chem-t-c2l5", "title": "باب ٢ · محاضرة ٥"}, {"id": "chem-t-c3l1", "title": "باب ٣ · محاضرة ١"}, {"id": "chem-t-c3l2", "title": "باب ٣ · محاضرة ٢"}, {"id": "chem-t-c3l3", "title": "باب ٣ · محاضرة ٣"}, {"id": "chem-t-c3l4", "title": "باب ٣ · محاضرة ٤"}, {"id": "chem-t-c3l5", "title": "باب ٣ · محاضرة ٥"}], "eng": [{"id": "eng-4p2s", "title": "يونت ٤ بارت ٢ · شرح", "done": true}, {"id": "eng-4p2q", "title": "يونت ٤ بارت ٢ · حل", "done": true}, {"id": "eng-5p1s", "title": "يونت ٥ بارت ١ · شرح", "done": true}, {"id": "eng-5p1q", "title": "يونت ٥ بارت ١ · حل", "done": true}, {"id": "eng-5p2s", "title": "يونت ٥ بارت ٢ · شرح"}, {"id": "eng-5p2q", "title": "يونت ٥ بارت ٢ · حل"}, {"id": "eng-6p1s", "title": "يونت ٦ بارت ١ · شرح", "detail": "نزلت ٢ ديسمبر، حضورك مش مؤكد"}, {"id": "eng-6p1q", "title": "يونت ٦ بارت ١ · حل", "detail": "نزلت ٢ ديسمبر، حضورك مش مؤكد"}], "kayan-prev": [{"id": "kayan-prev-6", "title": "حصة ٦", "detail": "نحو وقصة خلصوا، باقي الفروع لسه"}], "phy-ex": [{"id": "phy-ex-17", "title": "حصة ١٧"}, {"id": "phy-ex-18", "title": "حصة ١٨"}, {"id": "phy-ex-19", "title": "حصة ١٩"}, {"id": "phy-ex-20", "title": "حصة ٢٠"}, {"id": "phy-ex-21", "title": "حصة ٢١"}, {"id": "phy-ex-215", "title": "حصة ٢١٫٥"}, {"id": "phy-ex-22", "title": "حصة ٢٢"}, {"id": "phy-ex-23", "title": "حصة ٢٣"}, {"id": "phy-ex-24", "title": "حصة ٢٤"}], "phy-hw": [{"id": "phy-hw-17", "title": "حصة ١٧"}, {"id": "phy-hw-18", "title": "حصة ١٨"}, {"id": "phy-hw-19", "title": "حصة ١٩"}, {"id": "phy-hw-20", "title": "حصة ٢٠"}, {"id": "phy-hw-21", "title": "حصة ٢١"}, {"id": "phy-hw-215", "title": "حصة ٢١٫٥"}, {"id": "phy-hw-22", "title": "حصة ٢٢"}, {"id": "phy-hw-23", "title": "حصة ٢٣"}, {"id": "phy-hw-24", "title": "حصة ٢٤"}], "phy-misc": [{"id": "phy-misc-ch1", "title": "الفصل الأول · حل الامتحان", "detail": "أول ١٤ حصة مجمّعين في مهمة واحدة"}, {"id": "phy-misc-15", "title": "حصة ١٥ · حل الامتحان", "detail": "حالة الإنجاز مش مؤكدة"}, {"id": "phy-misc-16", "title": "حصة ١٦ · حل الامتحان", "detail": "حالة الإنجاز مش مؤكدة"}], "phy-sharh": [{"id": "phy-sharh-17", "title": "حصة ١٧", "done": true}, {"id": "phy-sharh-18", "title": "حصة ١٨"}, {"id": "phy-sharh-19", "title": "حصة ١٩"}, {"id": "phy-sharh-20", "title": "حصة ٢٠"}, {"id": "phy-sharh-21", "title": "حصة ٢١"}, {"id": "phy-sharh-215", "title": "حصة ٢١٫٥"}, {"id": "phy-sharh-22", "title": "حصة ٢٢"}, {"id": "phy-sharh-23", "title": "حصة ٢٣"}, {"id": "phy-sharh-24", "title": "حصة ٢٤"}], "sport": [{"id": "sport-7s", "title": "استاتيكا ٧ · شرح"}, {"id": "sport-7q", "title": "استاتيكا ٧ · حل"}, {"id": "sport-10hw", "title": "حصة ١٠ · واجب المدرّس (تفاضل)", "detail": "نصّه خلص الأحد ١٣ ديسمبر، والباقي لسه"}]};
+
+/* ---------------------------------------------------------------------
+   ٣) مواعيد نزول الحصص الجديدة — الصفحة بتحسب منها لوحدها كل يوم
+      first : أول رقم في السلسلة
+      on    : تاريخ نزول الرقم ده
+      days  : أيام النزول (٠=الأحد ١=الاتنين ٢=التلات ٣=الأربع ٤=الخميس ٥=الجمعة ٦=السبت)
+      max   : (اختياري) آخر رقم في السلسلة
+   اللي تاريخه لسه مجاش مش بيظهر في أي مكان، وأول ما اليوم يجي بيظهر لوحده
+   جوه تاب مادته في مكانه في الترتيب. لو حصة نزلت فعلًا ومسظهرتش، ضيفها في SEED.
+   --------------------------------------------------------------------- */
+const RELEASE = [
+  { colls:['phy-sharh','phy-hw','phy-ex'], first:25, on:'2026-12-12', days:[6,2],
+    title:'حصة {n}', id:'{c}-{n}' },
+
+  { colls:['ar-sharh','ar-hw','ar-kayan'], first:14, on:'2026-12-15', days:[2],
+    title:'حصة {n}', id:'{c}-{n}' },
+
+  { colls:['chem-hw','chem-m','chem-t'], first:6, on:'2026-12-03', days:[4],
+    title:'باب ٣ · محاضرة {n}', id:'{c}-c3l{n}' },
+
+  { colls:['eng'], first:2, on:'2026-12-09', days:[3], max:4,
+    parts:['شرح','حل'], suffixes:['s','q'],
+    title:'يونت ٦ بارت {n} · {p}', id:'{c}-6p{n}{s}' }
+];
 /* ================= ▲▲▲  آخر البيانات  ▲▲▲ ================= */
 const KEY = 'metrakem.v6';
 const OLDKEY = 'metrakem.v5';
@@ -493,14 +514,57 @@ function loadState(){
 }
 const ST = loadState();
 
+/* ---------- محرّك المواعيد: بيحوّل القواعد لتاريخ النهاردة ---------- */
+function parseISO(s){ const p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+const TODAY = (function(){
+  const q = new URLSearchParams(location.search).get('today');
+  const d = q ? parseISO(q) : new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+})();
+function nextReleaseDate(from, days){
+  const x = new Date(from.getTime());
+  for(let i = 0; i < 21; i++){
+    x.setDate(x.getDate() + 1);
+    if(days.indexOf(x.getDay()) >= 0) return x;
+  }
+  return x;
+}
+function releasedByCadence(){
+  const out = {};
+  RELEASE.forEach(r => {
+    let n = r.first, cur = parseISO(r.on);
+    for(let guard = 0; guard < 500 && cur <= TODAY; guard++){
+      if(r.max && n > r.max) break;
+      const parts = r.parts || [null];
+      r.colls.forEach(c => {
+        out[c] = out[c] || [];
+        parts.forEach((p, i) => {
+          const id = r.id.replace(/\{c\}/g, c).replace(/\{n\}/g, n).replace(/\{s\}/g, r.suffixes ? r.suffixes[i] : '');
+          out[c].push({id: id, title: r.title.replace(/\{n\}/g, ar(n)).replace(/\{p\}/g, p || ''), done: false});
+        });
+      });
+      n += 1;
+      cur = nextReleaseDate(cur, r.days);
+    }
+  });
+  return out;
+}
+const CADENCE = releasedByCadence();
+
 function buildData(){
   const out = {};
   ALL_IDS.forEach(id => {
     const hidden = new Set(ST.hidden);
+    const seedIds = new Set((SEED[id] || []).map(it => it.id));
     const base = (SEED[id] || []).filter(it => !hidden.has(it.id)).map(it => ({
       id: it.id, title: it.title,
       done: (it.id in ST.done) ? !!ST.done[it.id] : !!it.done
-    }));
+    })).concat(
+      (CADENCE[id] || []).filter(it => !hidden.has(it.id) && !seedIds.has(it.id)).map(it => ({
+        id: it.id, title: it.title,
+        done: (it.id in ST.done) ? !!ST.done[it.id] : false
+      }))
+    );
     const extra = (ST.added[id] || []).filter(it => !hidden.has(it.id))
       .map(it => ({id:it.id, title:it.title, done: !!ST.done[it.id]}));
     out[id] = base.concat(extra);
@@ -578,7 +642,6 @@ let CUR = null;
 function queue(){
   const out = [];
   SUBJECTS.forEach(s => {
-    if(s.key === 'soon') return;
     s.parts.forEach(p => {
       (DATA.colls[p.id] || []).forEach(it => {
         if(!it.done) out.push({cid:p.id, item:it, sname:s.name, plabel:p.label});
