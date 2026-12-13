@@ -405,6 +405,21 @@ html[data-theme="light"] .dy-r.done .dy-chk::before{box-shadow:none}
   100%{opacity:0;transform:rotate(var(--a)) translateY(-52px) scale(.35)}
 }
 
+
+/* ===== الأسبوع ده ===== */
+.wk{padding:14px 15px;margin:12px 0 0}
+.wkh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wkh b{font-size:13px;font-weight:700}
+.wkh span{font-size:11px;color:var(--mut);font-weight:600}
+.wkn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wkn div{border:1px solid var(--line2);border-radius:14px;padding:10px 6px;text-align:center}
+.wkn b{display:block;font-size:15px;font-weight:700;letter-spacing:-.3px}
+.wkn span{display:block;font-size:9.5px;color:var(--mut);font-weight:600;margin-top:4px}
+.wkb{display:flex;align-items:flex-end;gap:6px;height:44px;margin-top:12px;direction:ltr}
+.wkb i{flex:1;background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:5px;
+  display:block;min-height:6px;transition:height .5s ease}
+.wkb i.hi{background:var(--acc)}
+.wkf{margin:10px 0 0;font-size:11px;color:var(--mut);font-weight:600}
 </style>
 </head>
 <body>
@@ -429,6 +444,17 @@ html[data-theme="light"] .dy-r.done .dy-chk::before{box-shadow:none}
       <span class="t2cap" id="t2cap">آخر ١٠ أيام · كل دايرة يوم فيه بند اتعلّم</span>
     </div>
     <p class="t2line" id="t2line">—</p>
+
+    <div class="glass wk">
+      <div class="wkh"><b>الأسبوع ده</b><span>آخر ٧ أيام</span></div>
+      <div class="wkn">
+        <div><b id="wkItems">—</b><span>بنود خلصت</span></div>
+        <div><b id="wkDays">—</b><span>أيام فيها شغل</span></div>
+        <div><b id="wkBest">—</b><span>أحسن يوم</span></div>
+      </div>
+      <div class="wkb" id="wkBars"></div>
+      <p class="wkf" id="wkFoot" hidden></p>
+    </div>
     <div class="glass t2meter">
       <div class="t2mh"><b>هدفك <span dir="ltr">١٠٠٪</span></b><span id="t2nums">—</span></div>
       <div class="t2bar"><i id="t2bar"></i></div>
@@ -917,6 +943,30 @@ function delight(host){
 }
 
 
+/* الأسبوع ده — بيتحسب من تكتّك إنت، مفيش أرقام جاهزة */
+function paintWeek(){
+  const keys = lastDays(7);
+  const WKW = ['صفر','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة'];
+  const num = n => n < 10 ? WKW[n] : ar(n);
+  const cnt = {};
+  keys.forEach(k => { cnt[k] = 0; });
+  for(const id in ST.doneAt){ const k = ST.doneAt[id]; if(k in cnt) cnt[k]++; }
+  let total = 0, best = null, bestN = 0;
+  keys.forEach(k => { total += cnt[k]; if(cnt[k] > bestN){ bestN = cnt[k]; best = k; } });
+  const active = keys.filter(k => dayHasTick(k)).length;
+  document.getElementById('wkItems').textContent = num(total);
+  document.getElementById('wkDays').textContent = num(active);
+  document.getElementById('wkBest').textContent = bestN ? WDF[new Date(best + 'T00:00:00').getDay()] : '—';
+  const mx = bestN || 1;
+  document.getElementById('wkBars').style.display = total ? '' : 'none';
+  document.getElementById('wkBars').innerHTML = keys.map(k =>
+    '<i class="' + (bestN && k === best ? 'hi' : '') + '" style="height:' +
+    Math.round(cnt[k] / mx * 100) + '%"></i>').join('');
+  const foot = document.getElementById('wkFoot');
+  if(total){ foot.hidden = true; foot.textContent = ''; }
+  else { foot.hidden = false; foot.textContent = 'لسه ما بدأت — أول بند تعلّمه النهاردة يبدأ الأسبوع'; }
+}
+
 function paintHome(){
   const o = overall();
   const sk = skipList();
@@ -935,6 +985,7 @@ function paintHome(){
   document.getElementById('t2eta').textContent = left
     ? 'لو خلّصت ٣ بنود كل يوم، المسافة كلها ' + ar(etaDays(left)) + ' يوم'
     : 'المتراكم خلص خالص';
+  paintWeek();
   document.getElementById('hnRest').textContent = ar(left) + ' بند فاضل';
   document.getElementById('hnSwap').hidden = !cur || ordered.length < 2;
   if(!cur){
