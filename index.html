@@ -75,28 +75,14 @@ button{font-family:inherit}
 main{padding:0 16px}
 .view{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
 .view[hidden]{display:none!important}
-#view-today{display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 174px)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .vhead{display:flex;align-items:baseline;justify-content:space-between;padding:20px 4px 12px}
 .vhead h2{font-size:22px;font-weight:700;letter-spacing:-.4px}
 .vhead span{font-size:11.5px;color:var(--mut);font-weight:600}
 .vhead.sub2{padding-top:26px}
 
-/* ---------- E: player ---------- */
-.player{margin:0;padding:24px 20px 20px;position:relative;overflow:hidden}
-.player::before{content:"";position:absolute;inset:-40% -30% auto auto;width:70%;height:150%;
-  background:radial-gradient(closest-side,rgba(124,242,194,.16),transparent);filter:blur(6px)}
-html[data-theme="light"] .player::before{background:radial-gradient(closest-side,rgba(14,156,114,.14),transparent)}
-.player>*{position:relative}
+/* ---------- E: الرئيسية ---------- */
 .kick{font-size:12px;font-weight:700;color:var(--acc);margin:0 0 12px}
-.ptitle{font-size:44px;line-height:1.2;font-weight:700;letter-spacing:-1px;margin:0}
-.psub{margin:12px 0 0;font-size:13px;color:var(--ink2);font-weight:500;line-height:1.75;max-width:21em}
-.pbar{height:4px;border-radius:99px;background:var(--line);margin:22px 0 0;overflow:hidden}
-.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc));
-  box-shadow:0 0 14px color-mix(in srgb,var(--acc) 55%,transparent);transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.pnext{margin:14px 0 0;font-size:12px;color:var(--mut);font-weight:600;line-height:1.7}
-.pnext b{color:var(--ink2);font-weight:700}
-.act{display:flex;flex-direction:column;gap:9px;margin:18px 0 0}
 .go{height:58px;border-radius:20px;border:0;background:var(--acc);color:var(--acc-ink);
   font-size:16.5px;font-weight:700;cursor:pointer;
   box-shadow:0 18px 34px -22px color-mix(in srgb,var(--acc) 85%,transparent);transition:transform .14s ease}
@@ -104,8 +90,6 @@ html[data-theme="light"] .player::before{background:radial-gradient(closest-side
 .skip{height:50px;border-radius:18px;border:1px solid var(--line);background:var(--glass);
   color:var(--ink2);font-size:13.5px;font-weight:600;cursor:pointer;
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.done-all{font-size:28px;line-height:1.4;font-weight:700;margin:0}
-.done-all span{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:10px}
 
 /* ---------- C: road ---------- */
 .road{position:relative;padding:6px 0 0 0}
@@ -134,21 +118,17 @@ html[data-theme="light"] .player::before{background:radial-gradient(closest-side
   border:2px solid var(--acc);box-sizing:border-box;background:var(--bg)}
 .st-end b{font-size:12.5px;font-weight:700;color:var(--acc)}
 
-/* ---------- D: mosaic ---------- */
-.blk{padding:15px 16px 16px;margin:0 0 10px}
-.bh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 11px}
-.bh b{font-size:14.5px;font-weight:700}
-.bh span{font-size:12px;font-weight:700;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
-.c{display:block;aspect-ratio:1;border-radius:5px;background:var(--line2);border:1px solid transparent;
-  cursor:pointer;transition:background .25s ease,transform .15s ease}
-.c:active{transform:scale(.9)}
-.c.on{background:var(--acc);box-shadow:0 0 9px color-mix(in srgb,var(--acc) 40%,transparent)}
-html[data-theme="light"] .c.on{box-shadow:none}
-.legend{margin:6px 4px 0;font-size:10.5px;color:var(--mut);font-weight:600;text-align:center}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--acc);
-  margin-inline-end:5px;vertical-align:-1px}
-.legend i.off{background:var(--line2);margin-inline-start:10px}
+/* ---------- D: المتراكم ---------- */
+.sbj{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 10px;cursor:pointer;
+  text-align:start;color:inherit;font-family:inherit}
+.sb-ico{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;
+  background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc)}
+.sb-main{flex:1;min-width:0}
+.sb-main b{display:block;font-size:14px;font-weight:700}
+.sb-main em{display:block;font-style:normal;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:2px}
+.sb-bar{display:block;height:3px;border-radius:99px;background:var(--line);margin-top:9px;overflow:hidden}
+.sb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.sb-c{flex:none;font-size:11px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
 
 /* ---------- goals ---------- */
 .goal{display:flex;align-items:center;gap:14px;padding:16px 18px;margin:0 0 10px}
@@ -238,7 +218,6 @@ html[data-theme="light"] .row.done .chk::before{box-shadow:none}
 .row-main{flex:1;min-width:0;margin-inline-start:11px;align-self:center}
 .row-t{font-size:13px;font-weight:600;line-height:1.6}
 .row.done .row-t{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
-.row-d{margin:3px 0 0;font-size:11px;color:var(--mut);font-weight:500;line-height:1.7}
 .rm{border:0;background:none;color:#E2755F;font-size:11px;font-weight:600;padding:3px 0;cursor:pointer}
 html[data-theme="light"] .rm{color:#B4452C}
 .add-line{padding:6px 0 4px}
@@ -250,6 +229,33 @@ html[data-theme="light"] .rm{color:#B4452C}
   border-radius:11px;padding:9px 11px;color:var(--ink);font-family:inherit;font-size:12.5px}
 .add-form button{border:0;border-radius:11px;background:var(--acc);color:var(--acc-ink);
   font-size:12.5px;font-weight:700;padding:0 14px;cursor:pointer}
+
+/* ---------- اليوم ---------- */
+#view-home{padding-bottom:6px}
+.hstatus{display:flex;align-items:center;gap:14px;padding:15px 16px;margin:14px 0 0}
+.hs-l{flex:1;min-width:0}
+.hs-l b{display:block;font-size:15px;font-weight:700}
+.hs-l span{display:block;font-size:11px;color:var(--mut);font-weight:600;margin-top:3px}
+.hs-ring{position:relative;flex:none}
+.hs-ring svg{display:block;transform:rotate(-90deg)}
+.hr-bg{stroke:var(--line)}
+.hr-fg{stroke:var(--acc)}
+.hr-n{position:absolute;inset:0;display:grid;place-items:center;font-size:11.5px;font-weight:700;
+  letter-spacing:-.3px;color:var(--acc)}
+.hnow{margin:12px 0 0;padding:22px 20px 18px;position:relative;overflow:hidden}
+.hnow::before{content:"";position:absolute;inset:-40% -30% auto auto;width:70%;height:150%;
+  background:radial-gradient(closest-side,rgba(124,242,194,.16),transparent);filter:blur(6px)}
+html[data-theme="light"] .hnow::before{background:radial-gradient(closest-side,rgba(14,156,114,.14),transparent)}
+.hnow>*{position:relative}
+.hntitle{font-size:38px;line-height:1.2;font-weight:700;letter-spacing:-1px;margin:0}
+.hnsub{margin:12px 0 0;font-size:12.5px;color:var(--ink2);font-weight:500;line-height:1.7}
+.hnact{display:flex;flex-direction:column;gap:8px;margin:18px 0 0}
+.hnact[hidden]{display:none}
+.hq{list-style:none;margin:0;padding:0}
+.hq li{display:flex;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line2)}
+.hq li:last-child{border-bottom:0}
+.hq-t{flex:1;min-width:0;font-size:13px;font-weight:600}
+.hq-t em{display:block;font-style:normal;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:2px}
 
 /* ---------- floating tabs ---------- */
 .tabs{position:fixed;inset-inline:14px;bottom:14px;z-index:50;display:flex;justify-content:center;
@@ -360,18 +366,22 @@ html[data-theme="light"] .dy-r.done .dy-chk::before{box-shadow:none}
 
 <main>
   <p class="store-note" id="storeNote" hidden>المتصفح ده مانع الحفظ، فالتعليم شغال بس هيرجع زي ما كان بعد ما تقفل الصفحة. افتح الصفحة من لينك عادي أو من موبايلك وكل حاجة هتتحفظ.</p>
-  <section class="view" id="view-today">
-    <div class="glass player" id="player">
-      <p class="kick" id="pKick">—</p>
-      <h2 class="ptitle" id="pTitle">—</h2>
-      <p class="psub" id="pSub">—</p>
-      <div class="pbar"><i id="pBar"></i></div>
-      <p class="pnext" id="pNext">—</p>
+  <section class="view" id="view-home">
+    <div class="glass hstatus">
+      <div class="hs-l"><b>أهلًا محمد</b><span id="hsSub">—</span></div>
+      <div class="hs-ring" id="hsRing"></div>
     </div>
-    <div class="act" id="pAct">
-      <button class="go" id="doneBtn" type="button">خلّصته</button>
-      <button class="skip" id="skipBtn" type="button">بعده دلوقتي</button>
+    <div class="glass hnow">
+      <p class="kick" id="hnKick">—</p>
+      <h2 class="hntitle" id="hnTitle">—</h2>
+      <p class="hnsub" id="hnSub">—</p>
+      <div class="hnact" id="hnAct">
+        <button class="go" id="hnGo" type="button">خلّصته</button>
+        <button class="skip" id="hnSkip" type="button">بعده دلوقتي</button>
+      </div>
     </div>
+    <div class="vhead"><h2>بعد كده</h2><span id="hnRest">—</span></div>
+    <ul class="hq" id="homeQueue"></ul>
   </section>
 
   <section class="view" id="view-road" hidden>
@@ -379,10 +389,9 @@ html[data-theme="light"] .dy-r.done .dy-chk::before{box-shadow:none}
     <div class="road" id="road"></div>
   </section>
 
-  <section class="view" id="view-mosaic" hidden>
-    <div class="vhead"><h2>الفسيفساء</h2><span id="mosaicMeta">—</span></div>
-    <div id="mosaic"></div>
-    <p class="legend"><i></i>خلص · <i class="off"></i>فاضل · كل مربع بند</p>
+  <section class="view" id="view-backlog" hidden>
+    <div class="vhead"><h2>المتراكم</h2><span id="backlogMeta">—</span></div>
+    <div id="backlogList"></div>
   </section>
 
   <section class="view" id="view-goals" hidden>
@@ -436,21 +445,21 @@ html[data-theme="light"] .dy-r.done .dy-chk::before{box-shadow:none}
 </main>
 
 <nav class="tabs" role="tablist" aria-label="أقسام">
-  <button class="tab on" type="button" data-tab="today" role="tab" aria-selected="true" aria-label="بند واحد">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5.2"/><path d="m8.4 12.2 2.7 2.7 4.6-5.1"/></svg></span>
-    <span class="lbl">بند</span>
+  <button class="tab on" type="button" data-tab="home" role="tab" aria-selected="true" aria-label="اليوم">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></span>
+    <span class="lbl">اليوم</span>
   </button>
   <button class="tab" type="button" data-tab="days" role="tab" aria-selected="false" aria-label="أيامي">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.4" width="16.8" height="15" rx="4"/><path d="M8 3.4v3.4M16 3.4v3.4M3.6 10.4h16.8"/></svg></span>
     <span class="lbl">أيامي</span>
   </button>
+  <button class="tab" type="button" data-tab="backlog" role="tab" aria-selected="false" aria-label="المتراكم">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+    <span class="lbl">المتراكم</span>
+  </button>
   <button class="tab" type="button" data-tab="road" role="tab" aria-selected="false" aria-label="الطريق">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.2" cy="17.8" r="2.3"/><circle cx="17.8" cy="6.2" r="2.3"/><path d="M8.5 17.8h3.2c3.6 0 1.2-11.6 4.6-11.6"/></svg></span>
     <span class="lbl">الطريق</span>
-  </button>
-  <button class="tab" type="button" data-tab="mosaic" role="tab" aria-selected="false" aria-label="الفسيفساء">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
-    <span class="lbl">الفسيفساء</span>
   </button>
   <button class="tab" type="button" data-tab="goals" role="tab" aria-selected="false" aria-label="أهدافي">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span>
@@ -679,20 +688,6 @@ function paintRoad(){
   document.getElementById('roadMeta').innerHTML = pc(o.pct) + ' من الطريق';
 }
 
-/* ---------- D: the mosaic ---------- */
-function paintMosaic(){
-  const o = overall();
-  document.getElementById('mosaic').innerHTML = SUBJECTS.map(s => {
-    const st = stat(s.parts.map(p => p.id));
-    const cells = s.parts.map(p => (DATA.colls[p.id]||[]).map(it =>
-      '<i class="c'+(it.done?' on':'')+'" data-cid="'+p.id+'" data-id="'+esc(it.id)+'" title="'+esc(it.title)+'"></i>'
-    ).join('')).join('');
-    return '<div class="glass blk"><div class="bh"><b>'+s.name+'</b><span>'+ar(st.done)+' من '+ar(st.total)+'</span></div>'
-      + '<div class="grid">'+cells+'</div></div>';
-  }).join('');
-  document.getElementById('mosaicMeta').textContent = ar(o.done) + ' من ' + ar(o.total);
-}
-
 /* ---------- goals ---------- */
 function paintGoals(){
   const o = overall();
@@ -708,9 +703,9 @@ function paintGoals(){
     + '</div></div>').join('');
 }
 
-/* ---------- E: player ---------- */
+/* ---------- E: الرئيسية ---------- */
 const SKIP = new Set();
-let CUR = null;
+let HOMECUR = null;
 
 function queue(){
   const out = [];
@@ -733,28 +728,83 @@ const LINES = [
   'مفيش يوم مثالي، فيه يوم فيه بند واحد.'
 ];
 
-function paintPlayer(){
+/* بند النهاردة اللي في أيامي الأول، وبعده المتراكم بترتيبه */
+function homeItems(){
+  buildIdx();
+  const dayAll = dayItems(DAY0);
+  const inDay = {};
+  dayAll.forEach(x => { if(x.ref) inDay[x.ref] = 1; });
+  const day = dayAll.filter(x => !x.done)
+    .sort((a, b) => (a.kind === 'gym' ? 1 : 0) - (b.kind === 'gym' ? 1 : 0)).map(x => ({
+    key: 'd:' + x.kind + ':' + x.id, src: 'day', kind: x.kind, id: x.id, cid: x.cid, ref: x.ref,
+    title: x.title, label: x.label || 'من أيامي · النهاردة'
+  }));
+  const bl = queue().filter(x => !inDay[x.item.id]).map(x => ({
+    key: 'b:' + x.item.id, src: 'bl', id: x.item.id, cid: x.cid,
+    title: x.item.title, label: x.sname + ' · ' + x.plabel
+  }));
+  return day.concat(bl);
+}
+
+function homeRing(p){
+  const R = 23, C = 2 * Math.PI * R, len = (C * p / 100).toFixed(1);
+  return '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">'
+    + '<circle class="hr-bg" cx="28" cy="28" r="' + R + '" fill="none" stroke-width="6"/>'
+    + (p > 0 ? '<circle class="hr-fg" cx="28" cy="28" r="' + R + '" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + len + ' ' + C.toFixed(1) + '"/>' : '')
+    + '</svg><span class="hr-n"><span dir="ltr">' + ar(p) + '٪</span></span>';
+}
+
+function paintHome(){
   const o = overall();
-  const q = queue();
-  const cur = q.find(x => !SKIP.has(x.item.id)) || null;
-  const player = document.getElementById('player');
-  const act = document.getElementById('pAct');
-  CUR = cur;
-  document.getElementById('pBar').style.width = o.pct + '%';
+  const list = homeItems();
+  const cur = list.find(x => !SKIP.has(x.key)) || null;
+  HOMECUR = cur;
+  document.getElementById('hsRing').innerHTML = homeRing(o.pct);
+  document.getElementById('hsSub').textContent = WDF[TODAY.getDay()] + ' ' + ar(TODAY.getDate()) + ' ' + MOF[TODAY.getMonth()]
+    + ' · ' + ar(o.done) + ' من ' + ar(o.total) + ' بند';
+  document.getElementById('hnRest').textContent = ar(o.total - o.done) + ' بند فاضل';
   if(!cur){
-    player.innerHTML = '<p class="done-all">خلصت المتراكم كله<span>مفيش بند فاضل في أي مادة.</span></p>';
-    act.hidden = true;
+    document.getElementById('hnKick').textContent = '';
+    document.getElementById('hnTitle').textContent = 'خلصت المتراكم كله';
+    document.getElementById('hnSub').textContent = 'مفيش بند فاضل في أي مادة.';
+    document.getElementById('hnAct').hidden = true;
+    document.getElementById('homeQueue').innerHTML = '';
     return;
   }
-  act.hidden = false;
-  const rest = q.filter(x => !SKIP.has(x.item.id));
-  const nxt = rest[1] || null;
-  document.getElementById('pKick').textContent = cur.sname + ' · ' + cur.plabel;
-  document.getElementById('pTitle').textContent = cur.item.title;
-  document.getElementById('pSub').textContent = LINES[(o.done + cur.item.title.length) % LINES.length];
-  document.getElementById('pNext').innerHTML = nxt
-    ? 'بعده: <b>' + esc(nxt.item.title) + '</b> — ' + nxt.sname
-    : 'ده آخر بند فاضل في القوايم.';
+  document.getElementById('hnAct').hidden = false;
+  document.getElementById('hnKick').textContent = cur.label;
+  const tn = document.getElementById('hnTitle');
+  tn.textContent = cur.title;
+  tn.style.fontSize = cur.title.length > 20 ? '26px' : (cur.title.length > 13 ? '32px' : '');
+  document.getElementById('hnSub').textContent = LINES[(o.done + cur.title.length) % LINES.length];
+  const rest = list.filter(x => x.key !== cur.key).slice(0, 5);
+  document.getElementById('homeQueue').innerHTML = rest.map(x =>
+    '<li><span class="hq-t">' + esc(x.title) + '<em>' + esc(x.label) + '</em></span></li>').join('');
+}
+
+function homeTick(cur){
+  if(cur.src === 'day'){
+    if(cur.kind === 'gym'){ ST.gym[DAY0] = true; save(); buzz(12); paintAll(); return; }
+    if(cur.kind === 'ref'){ setDone(cur.cid, cur.ref, true); return; }
+    const real = (ST.days[DAY0] || []).find(x => x.id === cur.id);
+    if(real){ real.done = true; save(); buzz(12); paintAll(); }
+    return;
+  }
+  setDone(cur.cid, cur.id, true);
+}
+
+/* ---------- D: المتراكم ---------- */
+function paintBacklog(){
+  const o = overall();
+  document.getElementById('backlogMeta').textContent = ar(o.done) + ' من ' + ar(o.total);
+  document.getElementById('backlogList').innerHTML = SUBJECTS.map(s => {
+    const st = stat(s.parts.map(p => p.id));
+    return '<button class="glass sbj" type="button" data-subject="' + s.key + '">'
+      + '<span class="sb-ico">' + I[s.icon] + '</span>'
+      + '<span class="sb-main"><b>' + esc(s.name) + '</b><em>' + esc(s.meta) + '</em>'
+      + '<span class="sb-bar"><i style="width:' + st.pct + '%"></i></span></span>'
+      + '<span class="sb-c">' + ar(st.done) + ' من ' + ar(st.total) + '</span></button>';
+  }).join('');
 }
 
 /* ---------- paint everything ---------- */
@@ -763,7 +813,7 @@ function paintTop(){
   document.getElementById('topPct').innerHTML = pc(o.pct) + ' خلص';
 }
 function paintAll(){
-  paintTop(); paintRoad(); paintMosaic(); paintGoals(); paintPlayer(); paintDays();
+  paintTop(); paintRoad(); paintBacklog(); paintGoals(); paintHome(); paintDays();
 }
 
 /* ---------- rows (inside sheets) ---------- */
@@ -1114,7 +1164,7 @@ paintAll();
 const qp = new URLSearchParams(location.search);
 const savedTheme = STORE.get('metrakem.theme');
 applyTheme(qp.get('theme') === 'light' ? 'light' : (qp.get('theme') === 'dark' ? 'dark' : (savedTheme === 'light' ? 'light' : 'dark')));
-showView(['today','road','mosaic','goals','days'].includes(qp.get('view')) ? qp.get('view') : 'today');
+showView(['home','days','backlog','road','goals'].includes(qp.get('view')) ? qp.get('view') : 'home');
 if(!STORE.ok){
   const n = document.getElementById('storeNote');
   if(n) n.hidden = false;
@@ -1127,25 +1177,22 @@ document.getElementById('themeBtn').addEventListener('click', () => {
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { buzz(6); showView(b.dataset.tab); }));
 document.getElementById('sendBtn').addEventListener('click', sendProgress);
 
-document.getElementById('doneBtn').addEventListener('click', () => {
-  if(!CUR) return;
-  const it = setDone(CUR.cid, CUR.item.id, true);
-  if(it) toast('تم · ' + it.title);
-  paintPlayer();
+document.getElementById('hnGo').addEventListener('click', () => {
+  if(!HOMECUR) return;
+  const t = HOMECUR.title;
+  homeTick(HOMECUR);
+  toast('تم · ' + t);
 });
-document.getElementById('skipBtn').addEventListener('click', () => {
-  if(!CUR) return;
-  SKIP.add(CUR.item.id); buzz(6); paintPlayer();
+document.getElementById('hnSkip').addEventListener('click', () => {
+  if(!HOMECUR) return;
+  SKIP.add(HOMECUR.key); buzz(6); paintHome();
 });
 
 document.addEventListener('click', e => {
   const close = e.target.closest('[data-close]');
   if(close){ closeSheet(); return; }
 
-  const cell = e.target.closest('.c');
-  if(cell){ openItem(cell.dataset.cid, cell.dataset.id); return; }
-
-  const station = e.target.closest('.st');
+  const station = e.target.closest('[data-subject]');
   if(station){ openSubject(station.dataset.subject); return; }
 
   if(SHEET && SHEET.kind === 'item'){
