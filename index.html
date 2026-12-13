@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0D0C">
-<meta name="description" content="متراكم المذاكرة بتاع محمد: بند واحد كل مرة، أيامي، المتراكم، الطريق، وأهدافك.">
+<meta name="description" content="متراكم المذاكرة بتاع محمد: حصة واحدة كل مرة، أيامي، المتراكم، الطريق، وأهدافك.">
 <title>متراكمي — محمد</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0d0c'/%3E%3Cpath d='M9 22V10h9M9 22h11' stroke='%23E9B44C' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="./manifest.json">
@@ -453,6 +453,55 @@ html[data-theme="light"] .row-auto{background:color-mix(in srgb,var(--acc) 14%,t
 .sc-st{font-size:10.5px;font-weight:600;color:var(--mut)}
 .sc-st.ok{color:var(--acc)}
 
+
+/* ===== الإنجازات ===== */
+.tabs{gap:3px}
+.tab{padding:0 11px}
+.tab.on{padding:0 14px 0 11px}
+#view-ach{padding-bottom:104px}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ach{background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line);border-radius:20px;
+  padding:13px 12px 11px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.ach-ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;
+  background:color-mix(in srgb,var(--acc) 17%,transparent);color:var(--acc)}
+.ach-ico svg{width:21px;height:21px}
+.ach b{font-size:12.5px;font-weight:700;line-height:1.35}
+.ach p{margin:0;font-size:10.5px;font-weight:600;color:var(--mut);line-height:1.6;min-height:34px}
+.ach-foot{display:flex;align-items:center;gap:7px;margin-top:auto}
+.ach-bar{flex:1;height:4px;border-radius:99px;background:var(--line2);overflow:hidden}
+.ach-bar i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.ach-n{font-size:10.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.ach.locked .ach-ico{background:rgba(255,255,255,.05);color:var(--mut);filter:grayscale(1)}
+.ach.locked b{color:var(--ink2)}
+.ach.on{border-color:color-mix(in srgb,var(--acc) 38%,transparent)}
+.ach.on .ach-ico{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ach-done{font-size:10.5px;font-weight:700;color:var(--acc)}
+.ach-note{margin:14px 0 0;font-size:11px;font-weight:600;color:var(--mut);line-height:1.7;text-align:center}
+.strip{display:block;margin-top:12px;padding:13px 14px;width:100%;text-align:right;font-family:inherit;
+  color:inherit;cursor:pointer}
+.strip-h{display:flex;align-items:center;gap:8px}
+.strip-h b{font-size:12.5px;font-weight:700}
+.strip-h em{margin-inline-start:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--acc)}
+.strip-row{display:flex;align-items:center;gap:9px;margin-top:11px}
+.strip-b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.strip-b svg{width:18px;height:18px}
+.strip-b.off{background:rgba(255,255,255,.05);color:var(--mut);filter:grayscale(1)}
+.strip-more{margin-inline-start:auto;font-size:11px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:4px}
+.strip-p{margin:10px 0 0;font-size:11px;font-weight:600;color:var(--mut);line-height:1.6}
+.strip-p b{color:var(--acc);font-weight:700}
+.ach-toast{position:fixed;inset-inline:18px;bottom:82px;z-index:60;display:flex;align-items:center;gap:11px;
+  padding:12px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--bg) 92%,var(--acc) 8%),color-mix(in srgb,var(--bg) 97%,var(--acc) 3%));
+  box-shadow:0 20px 40px -22px rgba(0,0,0,.9);transform:translateY(160%);opacity:0;
+  transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .3s}
+.ach-toast.on{transform:none;opacity:1}
+.ach-toast .ti{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.ach-toast .ti svg{width:19px;height:19px}
+.ach-toast .tt{display:flex;flex-direction:column;gap:2px}
+.ach-toast .tt span{font-size:10px;font-weight:700;color:var(--acc);letter-spacing:.2px}
+.ach-toast .tt b{font-size:12.5px;font-weight:700}
 </style>
 </head>
 <body>
@@ -474,20 +523,27 @@ html[data-theme="light"] .row-auto{background:color-mix(in srgb,var(--acc) 14%,t
       <span class="t2k">سلسلة مذاكرة</span>
       <b class="t2n" id="t2streak">—</b>
       <div class="t2strip" id="t2strip"></div>
-      <span class="t2cap" id="t2cap">آخر ١٠ أيام · كل دايرة يوم فيه بند اتعلّم</span>
+      <span class="t2cap" id="t2cap">آخر ١٠ أيام · كل دايرة يوم فيه حصة اتعلّمت</span>
     </div>
     <p class="t2line" id="t2line">—</p>
 
     <div class="glass wk">
       <div class="wkh"><b>الأسبوع ده</b><span>آخر ٧ أيام</span></div>
       <div class="wkn">
-        <div><b id="wkItems">—</b><span>بنود خلصت</span></div>
+        <div><b id="wkItems">—</b><span>حصص خلصت</span></div>
         <div><b id="wkDays">—</b><span>أيام فيها شغل</span></div>
         <div><b id="wkBest">—</b><span>أحسن يوم</span></div>
       </div>
       <div class="wkb" id="wkBars"></div>
       <p class="wkf" id="wkFoot" hidden></p>
     </div>
+    
+    <button class="glass strip" id="achStrip" type="button" aria-label="شاراتك">
+      <div class="strip-h"><b>شاراتك</b><em id="achStripN">—</em></div>
+      <div class="strip-row" id="achStripRow"></div>
+      <p class="strip-p" id="achStripP"></p>
+    </button>
+
     <div class="glass t2meter">
       <div class="t2mh"><b>هدفك <span dir="ltr">١٠٠٪</span></b><span id="t2nums">—</span></div>
       <div class="t2bar"><i id="t2bar"></i></div>
@@ -542,7 +598,7 @@ html[data-theme="light"] .row-auto{background:color-mix(in srgb,var(--acc) 14%,t
     <div class="glass pad prose">
       <h4>حدود الأرقام</h4>
       <p>أول ١٤ حصة في حل الامتحان مجمّعين في مهمة واحدة، وحالّهم لسه مفتوح. وحل الامتحان لحصص ١٥ و١٦ مش مؤكد، فعلامته مش متعلّمة.</p>
-      <p>في كيان، المؤكد حصة ٦ نحو وقصة، مش الأدب والنصوص والقراءة. وفي الكيميا، مندليف الباب الأول بس مؤكد إنه خلص، والتفوق لسه ما بدأتش. والإنجليزي والرياضة مفيهمش كتب خارجية، فمفيش بنود تدريب خارجي ليهم.</p>
+      <p>في كيان، المؤكد حصة ٦ نحو وقصة، مش الأدب والنصوص والقراءة. وفي الكيميا، مندليف الباب الأول بس مؤكد إنه خلص، والتفوق لسه ما بدأتش. والإنجليزي والرياضة مفيهمش كتب خارجية، فمفيش حصص تدريب خارجي ليهم.</p>
     </div>
 
     <div class="glass pad prose">
@@ -564,6 +620,13 @@ html[data-theme="light"] .row-auto{background:color-mix(in srgb,var(--acc) 14%,t
     <div class="vhead"><h2>أيامي</h2><span id="daysMeta">—</span></div>
     <div class="dy-tl" id="daysTl"></div>
   </section>
+
+  <section class="view" id="view-ach" hidden>
+    <div class="vhead"><h2>الإنجازات</h2><span id="achMeta">—</span></div>
+    <div class="ach-grid" id="achGrid"></div>
+    <p class="ach-note">الشارات من شغلك إنت، على جهازك، وبتتفتح لوحدها من غير أي مقارنة بحد.</p>
+  </section>
+
 </main>
 
 <nav class="tabs" role="tablist" aria-label="أقسام">
@@ -617,8 +680,8 @@ const I = {
    ▼▼▼  بيانات المتراكم — عدّل هنا وبس  ▼▼▼
 
    ١) SUBJECTS: المواد وأقسامها (الاسم، الأيقونة، الأقسام).
-   ٢) SEED: بنود كل قسم، وكل بند {id, title, done}.
-      done:true = البند متعلّم. ضيف بند جديد بنفس الشكل، وخلي الـid جديد.
+   ٢) SEED: حصص كل قسم، وكل حصة {id, title, done}.
+      done:true = الحصة متعلّمة. ضيف حصة جديدة بنفس الشكل، وخلي الـid جديد.
 
    اللي تحت السطر الأخير ده كود الصفحة — مش محتاج تلمسه.
    ===================================================================== */
@@ -634,10 +697,10 @@ const SUBJECTS = [
    parts:[{id:'chem-hw',label:'واجب المدرّس'},{id:'chem-m',label:'مندليف'},{id:'chem-t',label:'التفوق'}]},
   {key:'eng', icon:'globe', name:'إنجليزي', meta:'يونت ٦ بارت ١ نزلت ٢ ديسمبر',
    note:'يونت ٦ بارت ١ نزلت ٢ ديسمبر حسب جدولك، وحضورك مش مؤكد. يونت ٤ بارت ٢ ويونت ٥ بارت ١ خلصوا شرح وحل.',
-   parts:[{id:'eng',label:'بنود الإنجليزي'}]},
+   parts:[{id:'eng',label:'حصص الإنجليزي'}]},
   {key:'sport', icon:'dumbbell', name:'رياضة واستاتيكا', meta:'بتحلها لوحدك',
    note:'إنت بتحل الرياضة لوحدك، فمش بنزوّد فيها حصص جديدة. اللي تحت هو اللي إنت قلت عليه.',
-   parts:[{id:'sport',label:'بنود الرياضة'}]}
+   parts:[{id:'sport',label:'حصص الرياضة'}]}
 ];
 
 const ALL_IDS = SUBJECTS.flatMap(s => s.parts.map(p => p.id));
@@ -693,7 +756,7 @@ const STORE = (function(){
 })();
 
 /* المحفوظ = فروق بس: اللي علّمته، اللي مسحته، واللي ضفته.
-   كده لو البنود في الملف اتغيّرت، التغيير بيبان على طول مش بيتغطى بحالة قديمة. */
+   كده لو الحصص في الملف اتغيّرت، التغيير بيبان على طول مش بيتغطى بحالة قديمة. */
 function loadState(){
   const blank = {done:{}, doneAt:{}, doneTs:{}, hidden:[], added:{}, days:{}, gym:{}, skip:{}};
   const raw = STORE.get(KEY);
@@ -733,7 +796,7 @@ function nextReleaseDate(from, days){
   }
   return x;
 }
-const WHEN = {};      /* تاريخ نزول كل بند في الجدول */
+const WHEN = {};      /* تاريخ نزول كل حصة في الجدول */
 const ANCHOR = {};    /* أول تاريخ في جدول كل مجموعة + الفاصل بين حصتين */
 function releasedByCadence(){
   const out = {};
@@ -760,8 +823,8 @@ function releasedByCadence(){
 }
 const CADENCE = releasedByCadence();
 
-/* تاريخ البنود القديمة: بنرجع لورا من أول تاريخ في الجدول بنفس إيقاع المادة.
-   كده كل بند ليه تاريخ نزول، واللي فات عليه وقت أطول بيقف الأول. */
+/* تاريخ الحصص القديمة: بنرجع لورا من أول تاريخ في الجدول بنفس إيقاع المادة.
+   كده كل حصة ليها تاريخ نزول، واللي فات عليه وقت أطول بيقف الأول. */
 const DAYMS = 86400000;
 const DATE_FLOOR = parseISO('2026-09-15').getTime();   /* أقدم تاريخ معقول لبداية السنة */
 const SDATE = {};
@@ -912,22 +975,22 @@ function syncItemTitle(id){
     const m = partOf(f.cid);
     const sn = m ? m.s.name : '';
     const pl = m ? m.p.label : '';
-    return f.it.title + (sn ? ' · ' + sn : '') + (pl && pl !== 'بنود الإنجليزي' && pl !== 'بنود الرياضة' ? ' · ' + pl : '');
+    return f.it.title + (sn ? ' · ' + sn : '') + (pl && pl !== 'حصص الإنجليزي' && pl !== 'حصص الرياضة' ? ' · ' + pl : '');
   }
   return id;
 }
 function scCount(n){
-  if(!n) return 'مفيش بنود';
-  if(n === 1) return 'بند واحد';
-  if(n === 2) return 'بندين';
-  if(n >= 3 && n <= 10) return ['','','','تلات بنود','أربع بنود','خمس بنود','ست بنود','سبع بنود','تمن بنود','تسع بنود','عشر بنود'][n];
-  return ar(n) + ' بند';
+  if(!n) return 'مفيش حصص';
+  if(n === 1) return 'حصة واحدة';
+  if(n === 2) return 'حصتين';
+  if(n >= 3 && n <= 10) return ['','','','تلات حصص','أربع حصص','خمس حصص','ست حصص','سبع حصص','تمن حصص','تسع حصص','عشر حصص'][n];
+  return ar(n) + ' حصة';
 }
 function scLead(n){
-  if(n === 1) return 'ببند واحد';
-  if(n === 2) return 'ببندين';
-  if(n >= 3 && n <= 10) return ['','','','بتلات بنود','بأربع بنود','بخمس بنود','بست بنود','بسبع بنود','بتمن بنود','بتسع بنود','بعشر بنود'][n];
-  return 'بـ' + ar(n) + ' بند';
+  if(n === 1) return 'بحصة واحدة';
+  if(n === 2) return 'بحصتين';
+  if(n >= 3 && n <= 10) return ['','','','بتلات حصص','بأربع حصص','بخمس حصص','بست حصص','بسبع حصص','بتمن حصص','بتسع حصص','بعشر حصص'][n];
+  return 'بـ' + ar(n) + ' حصة';
 }
 function scTime(ms){
   const d = new Date(ms);
@@ -1020,7 +1083,7 @@ document.addEventListener('click', ev => {
 /* ---------- الحصص اللي بتدخل لوحدها (lessons.json) ----------
    الملف جوه نفس المجلد. كل سطر: { id, coll, title, on, n?, new?, badge? }
    coll: مفتاح الجزء زي phy-sharh أو ar-hw أو chem-m.
-   id: معرّف ثابت. لو البند موجود قبل كده مش بيتكرر، وتعليمه مش بيتلمس.
+   id: معرّف ثابت. لو الحصة موجودة قبل كده مش بتتكرر، وتعليمها مش بيتلمس.
    new: true → البادج «جت لوحدها · <المادة> <الرقم>» بيظهر جنبه.
    badge: نص بديل للبادج لو عايز صيغة تانية.
    لو الملف مش موجود أو مفيش نت، الصفحة بتشتغل عادي من غير أي حصص زيادة. */
@@ -1092,7 +1155,7 @@ function paintRoad(){
       + '<p class="st-s">'+say+'</p></div>';
   }).join('');
   document.getElementById('road').innerHTML =
-    '<div class="here"><b>أنت هنا</b><span>'+ar(o.done)+' بند خلصوا من '+ar(o.total)+'</span></div>'
+    '<div class="here"><b>أنت هنا</b><span>'+ar(o.done)+' حصة خلصت من '+ar(o.total)+'</span></div>'
     + rail + stations
     + '<div class="st-end"><span class="dot"></span><b><span dir="ltr">١٠٠٪</span> — المتراكم صفر</b></div>';
   document.getElementById('roadMeta').innerHTML = pc(o.pct) + ' من الطريق';
@@ -1104,7 +1167,7 @@ function paintGoals(){
   const goals = [
     {cls:'g-1', num:'<span dir="ltr">١٠٠٪</span>', label:'درجة الثانوية', sub:'هدفك آخر السنة', bar:null},
     {cls:'g-2', num:'خمسة <small>أيام</small>', label:'جسمي', sub:'تمرين في الأسبوع', bar:null},
-    {cls:'g-3', num:ar(o.done)+' <small>من '+ar(o.total)+'</small>', label:'الأول على الدفعة', sub:'بنود قفلتها لحد دلوقتي', bar:o.pct}
+    {cls:'g-3', num:ar(o.done)+' <small>من '+ar(o.total)+'</small>', label:'الأول على الدفعة', sub:'حصص قفلتها لحد دلوقتي', bar:o.pct}
   ];
   document.getElementById('goals').innerHTML = goals.map(g =>
     '<div class="glass goal '+g.cls+'"><div class="goal-num">'+g.num+'</div>'
@@ -1123,8 +1186,8 @@ function swapSuggestion(){
 }
 let HOMECUR = null;
 
-/* الدور بيلف على المواد: كل مادة بتاخد بند واحد قبل ما أي مادة تاخد التاني،
-   وجوه كل مادة الأقدم الأول. والبداية بتتحرك مع كل بند بيتقفل،
+/* الدور بيلف على المواد: كل مادة بتاخد حصة واحدة قبل ما أي مادة تاخد التانية،
+   وجوه كل مادة الأقدم الأول. والبداية بتتحرك مع كل حصة بتتقفل،
    فمش هتلاقي نفس المادة دايمًا في وشك. */
 function queue(){
   const streams = [];
@@ -1154,15 +1217,15 @@ function queue(){
 }
 
 const LINES = [
-  'بند واحد بس قدامك دلوقتي. خلّصه وخلاص.',
-  'مش لازم تعمل كل حاجة النهاردة. البند ده بس.',
+  'حصة واحدة بس قدامك دلوقتي. خلّصها وخلاص.',
+  'مش لازم تعمل كل حاجة النهاردة. الحصة دي بس.',
   'اللي بتعمله كل يوم هو اللي هيبان.',
-  'بند واحد النهاردة أحسن من خطة كاملة بكرة.',
+  'حصة واحدة النهاردة أحسن من خطة كاملة بكرة.',
   'مش لازم تبدأ من أول، كمّل من اللي وقفت عنده.',
-  'مفيش يوم مثالي، فيه يوم فيه بند واحد.'
+  'مفيش يوم مثالي، فيه يوم فيه حصة واحدة.'
 ];
 
-/* بند النهاردة اللي في أيامي الأول، وبعده المتراكم بترتيبه */
+/* حصة النهاردة اللي في أيامي الأول، وبعده المتراكم بترتيبه */
 function homeItems(){
   buildIdx();
   const dayAll = dayItems(DAY0).filter(x => x.kind !== 'gym');   /* الجيم مكانه في أيامي */
@@ -1195,7 +1258,7 @@ function dayHasTick(k){
   for(const id in ST.doneAt) if(ST.doneAt[id] === k) return true;
   return false;
 }
-/* السلسلة بتتحسب من تكتّك إنت: أي يوم فيه بند اتعلّم أو جيم */
+/* السلسلة بتتحسب من تكتّك إنت: أي يوم فيه حصة اتعلّمت أو جيم */
 function streakDays(){
   let n = 0, d = new Date(TODAY);
   if(!dayHasTick(isoOf(d))) d.setDate(d.getDate() - 1);   /* النهاردة لسه ما بدأش، مش بيقطع السلسلة */
@@ -1210,7 +1273,7 @@ function lastDays(n){
   for(let i = n - 1; i >= 0; i--){ const d = new Date(TODAY); d.setDate(d.getDate() - i); out.push(isoOf(d)); }
   return out;
 }
-/* جملة التشجيع بتتغيّر مع الساعة ومع كل بند بيتقفل */
+/* جملة التشجيع بتتغيّر مع الساعة ومع كل حصة بتتقفل */
 function hourLine(o){
   const i = (o.done + Math.floor(TODAY.getTime() / DAYMS) + new Date().getHours()) % LINES.length;
   return LINES[i];
@@ -1219,8 +1282,8 @@ function etaDays(left){ return Math.ceil(left / 3); }
 function whyLine(cur){
   if(cur.src !== 'bl') return 'من أيامي · النهاردة';
   return (cur.when && cur.when > DATE_FLOOR)
-    ? 'أقدم بند في ' + cur.sname + ' · من ' + arDate(cur.when)
-    : 'أقدم بند لسه متراكم في ' + cur.sname;
+    ? 'أقدم حصة في ' + cur.sname + ' · من ' + arDate(cur.when)
+    : 'أقدم حصة لسه متراكمة في ' + cur.sname;
 }
 /* لحظة الفرح: +١ طايرة وشوية نقط من الزرار */
 function delight(host){
@@ -1265,7 +1328,7 @@ function paintWeek(){
     Math.round(cnt[k] / mx * 100) + '%"></i>').join('');
   const foot = document.getElementById('wkFoot');
   if(total){ foot.hidden = true; foot.textContent = ''; }
-  else { foot.hidden = false; foot.textContent = 'لسه ما بدأت — أول بند تعلّمه النهاردة يبدأ الأسبوع'; }
+  else { foot.hidden = false; foot.textContent = 'لسه ما بدأت — أول حصة تعلّمها النهاردة يبدأ الأسبوع'; }
 }
 
 function paintHome(){
@@ -1281,18 +1344,18 @@ function paintHome(){
   document.getElementById('t2strip').innerHTML = lastDays(10).map(k =>
     '<i class="t2d' + (dayHasTick(k) ? ' on' : '') + (k === DAY0 ? ' now' : '') + '"></i>').join('');
   document.getElementById('t2line').textContent = hourLine(o);
-  document.getElementById('t2nums').textContent = 'خلصت ' + ar(o.done) + ' من ' + ar(o.total) + ' · فاضل ' + ar(left) + ' بند';
+  document.getElementById('t2nums').textContent = 'خلصت ' + ar(o.done) + ' من ' + ar(o.total) + ' حصة · فاضل ' + scCount(left);
   document.getElementById('t2bar').style.width = o.pct + '%';
   document.getElementById('t2eta').textContent = left
-    ? 'لو خلّصت ٣ بنود كل يوم، المسافة كلها ' + ar(etaDays(left)) + ' يوم'
+    ? 'لو خلّصت ٣ حصص كل يوم، المسافة كلها ' + ar(etaDays(left)) + ' يوم'
     : 'المتراكم خلص خالص';
   paintWeek();
-  document.getElementById('hnRest').textContent = ar(left) + ' بند فاضل';
+  document.getElementById('hnRest').textContent = 'فاضل ' + scCount(left);
   document.getElementById('hnSwap').hidden = !cur || ordered.length < 2;
   if(!cur){
     document.getElementById('hnKick').textContent = '';
     document.getElementById('hnTitle').textContent = 'خلصت المتراكم كله';
-    document.getElementById('hnSub').textContent = 'مفيش بند فاضل في أي مادة.';
+    document.getElementById('hnSub').textContent = 'مفيش حصة فاضلة في أي مادة.';
     document.getElementById('hnAct').hidden = true;
     document.getElementById('homeQueue').innerHTML = '';
     return;
@@ -1358,8 +1421,8 @@ function partHTML(p){
     + '<button class="part-head" type="button"><span>'+esc(p.label)+'</span>'
     + '<span class="p-count" data-pcount="'+p.id+'">'+ar(st.done)+' من '+ar(st.total)+'</span>'+I.chevS+'</button>'
     + '<div class="part-body"><div><div class="rows">'+items.map(it => rowHTML(p.id, it)).join('')+'</div>'
-    + '<div class="add-line"><button class="add-btn" type="button" data-add="'+p.id+'">'+I.plus+' بند جديد</button>'
-    + '<form class="add-form" hidden><input type="text" placeholder="اسم البند" aria-label="اسم البند الجديد">'
+    + '<div class="add-line"><button class="add-btn" type="button" data-add="'+p.id+'">'+I.plus+' حصة جديدة</button>'
+    + '<form class="add-form" hidden><input type="text" placeholder="اسم الحصة" aria-label="اسم الحصة الجديدة">'
     + '<button type="submit">ضيف</button></form></div></div></div></div>';
 }
 
@@ -1395,7 +1458,7 @@ function openItem(cid, id){
     + '</div>'
     + '<button class="sh-assign" data-assign-sheet="1">'
     + (assignedDay(id) ? 'شيلها من أيامي' : 'حطها في أيامي النهاردة') + '</button>'
-    + '<button class="sh-del" data-del="1">امسح البند من القايمة</button>';
+    + '<button class="sh-del" data-del="1">امسح الحصة من القايمة</button>';
   document.getElementById('sheet').hidden = false;
   document.body.style.overflow = 'hidden';
 }
@@ -1472,7 +1535,7 @@ function summary(){
   const out = ['متراكمي — ' + new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}),
     'خلصت ' + ar(o.done) + ' من ' + ar(o.total) + ' (' + ar(o.pct) + '٪)'];
   SUBJECTS.forEach(s => { const st = stat(s.parts.map(p => p.id)); if(st.total) out.push('• ' + s.name + ': ' + ar(st.done) + ' من ' + ar(st.total)); });
-  out.push('فاضل ' + ar(o.total - o.done) + ' بند.');
+  out.push('فاضل ' + scCount(o.total - o.done) + '.');
   return out.join('\n');
 }
 function sendProgress(){
@@ -1532,7 +1595,7 @@ function weekOf(k){
   return out;
 }
 
-/* فهرس بنود المتراكم: من الـid للبند وللمادة بتاعته */
+/* فهرس حصص المتراكم: من الـid للحصة وللمادة بتاعتها */
 let BIDX = {};
 function buildIdx(){
   BIDX = {};
@@ -1586,7 +1649,7 @@ function assignToday(refId){
   if(i >= 0){ list.splice(i, 1); save(); paintAll(); toast('اتشالت من النهاردة، ولسه في المتراكم'); }
   else { list.push({id:'dy-' + Date.now().toString(36), ref:refId}); save(); paintAll(); toast('بقت في النهاردة'); }
 }
-/* إضافة بند موجود من المتراكم ليوم معيّن */
+/* إضافة حصة موجودة من المتراكم ليوم معيّن */
 function openPicker(k){
   const d = parseISO(k);
   SHEET = {kind:'pick', day:k};
@@ -1609,7 +1672,7 @@ function openPicker(k){
   document.getElementById('sheetCard').innerHTML =
     '<div class="sh-grip"></div><button class="sh-x" data-close="1" aria-label="قفل">×</button>'
     + '<div class="sh-h"><b>من المتراكم</b><span>' + WDF[d.getDay()] + ' ' + ar(d.getDate()) + ' ' + MOF[d.getMonth()] + '</span></div>'
-    + '<p class="sh-note">اختار بند موجود وضيفه لليوم ده. بيفضل مربوط بمادته، والعلامة واحدة في المكانين.</p>'
+    + '<p class="sh-note">اختار حصة موجودة وضيفها لليوم ده. بيفضل مربوط بمادتها، والعلامة واحدة في المكانين.</p>'
     + '<div class="pk-list">' + body + '</div>';
   document.getElementById('sheet').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -1820,6 +1883,155 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function(){});
   });
 }
+</script>
+
+<div class="ach-toast" id="achToast" role="status" aria-live="polite">
+  <span class="ti" id="achToastIco"></span>
+  <span class="tt"><span>فتحت شارة</span><b id="achToastName"></b></span>
+</div>
+
+<script>
+/* ================= الإنجازات: من شغلك إنت، على جهازك ================= */
+(function(){
+  var KEYACH = 'metrakem.ach.v1';
+  var I_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+  var I_STAR  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8Z"/></svg>';
+  var I_FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 5.6 6 9a6 6 0 0 1-12 0c0-1.6.6-2.7 1.6-4 .3 1.6 1 2.4 2 2.6C10 8 10.6 5.6 12 3Z"/></svg>';
+  var I_CAL   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15 2 2 4-4"/></svg>';
+  var I_BOOK  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/></svg>';
+  var I_BOLT  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13h5l-1 8 8-10h-5l1-8Z"/></svg>';
+  var I_TROPHY= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3"/><path d="M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 12v4"/><path d="M9 20h6"/><path d="M10 16h4v4h-4z"/></svg>';
+
+  var WN = ['','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة'];
+  function word(n, one, two, few, many){
+    if(n === 1) return one;
+    if(n === 2) return two;
+    if(n < 11) return WN[n] + ' ' + few;
+    return ar(n) + ' ' + many;
+  }
+  function weekItems(){
+    var keys = lastDays(7), cnt = 0;
+    for(var id in ST.doneAt){ if(keys.indexOf(ST.doneAt[id]) >= 0) cnt++; }
+    return cnt;
+  }
+  function subjectsDone(){
+    var n = 0;
+    SUBJECTS.forEach(function(s){
+      var st = stat(s.parts.map(function(p){ return p.id; }));
+      if(st.total && st.done === st.total) n++;
+    });
+    return n;
+  }
+  var DEFS = [
+    {id:'first',   ico:I_CHECK,  name:'أول حصة تخلصها',    line:'أول حصة تعلّمها وتخلصها',            target:1,   val:function(){ return overall().done; }, unit:['حصة واحدة','حصتين','حصص','حصة']},
+    {id:'ten',     ico:I_STAR,   name:'أول ١٠ حصص',       line:'توصل لعشر حصص تخلصها',               target:10,  val:function(){ return overall().done; }, unit:['حصة واحدة','حصتين','حصص','حصة']},
+    {id:'s3',      ico:I_FLAME,  name:'٣ أيام ورا بعض',   line:'تذاكر ٣ أيام على التوالي',           target:3,   val:streakDays, unit:['يوم واحد','يومين','أيام','يوم']},
+    {id:'s7',      ico:I_FLAME,  name:'٧ أيام ورا بعض',   line:'أسبوع كامل من غير ما تفوّت يوم',      target:7,   val:streakDays, unit:['يوم واحد','يومين','أيام','يوم']},
+    {id:'week',    ico:I_CAL,    name:'حصص الأسبوع',      line:'تخلّص ٧ حصص في أسبوع واحد',          target:7,   val:weekItems, unit:['حصة واحدة','حصتين','حصص','حصة']},
+    {id:'subject', ico:I_BOOK,   name:'تقفل مادة كاملة',  line:'تخلّص كل حصص مادة واحدة',            target:1,   val:subjectsDone, unit:['مادة واحدة','مادتين','مواد','مادة']},
+    {id:'b25',     ico:I_BOLT,   name:'٢٥ حصة',           line:'توصل لخمسة وعشرين حصة',               target:25,  val:function(){ return overall().done; }, unit:['حصة واحدة','حصتين','حصص','حصة']},
+    {id:'b100',    ico:I_TROPHY, name:'١٠٠ حصة',          line:'توصل لمية حصة',                       target:100, val:function(){ return overall().done; }, unit:['حصة واحدة','حصتين','حصص','حصة']}
+  ];
+
+  var savedRaw = STORE.get(KEYACH), saved = null, fresh = false;
+  if(savedRaw){
+    try{ var a = JSON.parse(savedRaw); if(a && a.length !== undefined) saved = a.slice(); }catch(e){}
+  }
+  if(!saved){ saved = []; fresh = true; }
+  function saveAch(){ STORE.set(KEYACH, JSON.stringify(saved)); }
+
+  var queue = [], busy = false, timer = null;
+  function showToast(d){
+    var t = document.getElementById('achToast');
+    document.getElementById('achToastIco').innerHTML = d.ico;
+    document.getElementById('achToastName').textContent = d.name;
+    t.classList.add('on');
+    buzz(18);
+    timer = setTimeout(function(){
+      t.classList.remove('on');
+      setTimeout(function(){ busy = false; nextToast(); }, 420);
+    }, 3200);
+  }
+  function nextToast(){
+    if(busy || !queue.length) return;
+    busy = true; showToast(queue.shift());
+  }
+
+  function compute(){
+    return DEFS.map(function(d){
+      var cur = d.val(), on = cur >= d.target;
+      return {d:d, cur:cur, on:on, pct: Math.min(100, Math.round(cur / d.target * 100))};
+    });
+  }
+
+  function badgeHTML(x){
+    var d = x.d;
+    var foot = x.on
+      ? '<span class="ach-done">فتحتها ✓</span>'
+      : '<div class="ach-bar"><i style="width:' + x.pct + '%"></i></div><span class="ach-n"><span dir="ltr">' + ar(Math.min(x.cur, d.target)) + ' / ' + ar(d.target) + '</span></span>';
+    return '<div class="ach ' + (x.on ? 'on' : 'locked') + '"><div class="ach-ico">' + d.ico + '</div>'
+      + '<b>' + d.name + '</b><p>' + d.line + '</p><div class="ach-foot">' + foot + '</div></div>';
+  }
+
+  function paintAch(){
+    var list = compute();
+    var unlocked = list.filter(function(x){ return x.on; });
+    var grid = document.getElementById('achGrid');
+    if(grid) grid.innerHTML = list.map(badgeHTML).join('');
+    var meta = document.getElementById('achMeta');
+    if(meta) meta.textContent = ar(unlocked.length) + ' من ' + ar(list.length);
+
+    /* الشريط في الهوم */
+    var strip = document.getElementById('achStrip');
+    if(strip){
+      document.getElementById('achStripN').textContent = ar(unlocked.length) + ' من ' + ar(list.length);
+      var shown = unlocked.concat(list.filter(function(x){ return !x.on; })).slice(0, 5);
+      document.getElementById('achStripRow').innerHTML = shown.map(function(x){
+        return '<span class="strip-b' + (x.on ? '' : ' off') + '">' + x.d.ico + '</span>';
+      }).join('') + '<span class="strip-more">شوف كلها ‹</span>';
+      var near = null;
+      list.forEach(function(x){
+        if(x.on) return;
+        if(!near || (x.cur / x.d.target) > (near.cur / near.d.target)) near = x;
+      });
+      var p = document.getElementById('achStripP');
+      if(near){
+        var left = near.d.target - near.cur;
+        p.innerHTML = 'فاضل <b>' + word(left, near.d.unit[0], near.d.unit[1], near.d.unit[2], near.d.unit[3]) + '</b> على شارة «' + near.d.name + '»';
+      } else {
+        p.innerHTML = 'فتحت كل الشارات. خلصت اللي وراك.';
+      }
+    }
+
+    /* الشارات الجديدة */
+    var nowIds = unlocked.map(function(x){ return x.d.id; });
+    var newOnes = list.filter(function(x){ return x.on && saved.indexOf(x.d.id) < 0; });
+    if(newOnes.length){
+      newOnes.forEach(function(x){ saved.push(x.d.id); });
+      saveAch();
+      if(!fresh){ newOnes.forEach(function(x){ queue.push(x.d); }); nextToast(); }
+    }
+    fresh = false;
+  }
+
+  /* التابة السادسة */
+  var tabs = document.querySelector('.tabs');
+  if(tabs && !tabs.querySelector('[data-tab="ach"]')){
+    var b = document.createElement('button');
+    b.className = 'tab'; b.type = 'button'; b.dataset.tab = 'ach';
+    b.setAttribute('role','tab'); b.setAttribute('aria-selected','false'); b.setAttribute('aria-label','إنجازات');
+    b.innerHTML = '<span class="ico">' + I_TROPHY + '</span><span class="lbl">إنجازات</span>';
+    b.addEventListener('click', function(){ showView('ach'); });
+    tabs.appendChild(b);
+  }
+  var stripBtn = document.getElementById('achStrip');
+  if(stripBtn) stripBtn.addEventListener('click', function(){ showView('ach'); });
+
+  /* كل ما حاجة تتغيّر، الشارات بتتحسب من جديد */
+  var _paintAll = paintAll;
+  paintAll = function(){ _paintAll.apply(null, arguments); paintAch(); };
+  paintAch();
+})();
 </script>
 </body>
 </html>
