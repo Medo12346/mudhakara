@@ -427,6 +427,32 @@ html[data-theme="light"] .dy-r.done .dy-chk::before{box-shadow:none}
   border-radius:7px;padding:2px 7px;max-width:100%}
 html[data-theme="light"] .row-auto{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 
+
+/* مسابقة + بعت تقدمي */
+.sc{padding:14px 15px;margin:14px 0 96px}
+.sc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sc-h b{font-size:13px;font-weight:700}
+.sc-h span{font-size:11px;color:var(--mut);font-weight:600}
+.sc-list{margin-top:11px;display:flex;flex-direction:column;gap:9px}
+.sc-p{border:1px solid var(--line2);border-radius:14px;padding:10px 12px}
+.sc-p.lead{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.sc-hd{display:flex;align-items:center;gap:8px}
+.sc-av{width:26px;height:26px;border-radius:99px;background:color-mix(in srgb,var(--acc) 22%,transparent);
+  color:var(--acc);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.sc-hd b{font-size:12.5px;font-weight:700}
+.sc-hd em{margin-inline-start:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--acc)}
+.sc-items{list-style:none;margin:7px 0 0;padding:0}
+.sc-items li{font-size:11px;font-weight:600;color:var(--mut);line-height:1.95;display:flex;gap:6px;align-items:baseline}
+.sc-items li::before{content:'✓';color:var(--acc);font-size:9.5px;font-weight:700}
+.sc-empty{font-size:11px;font-weight:600;color:var(--mut);margin:7px 0 0}
+.sc-foot{margin:10px 0 0;font-size:11px;font-weight:600;color:var(--mut);line-height:1.6}
+.sc-act{display:flex;align-items:center;gap:10px;margin-top:11px}
+.sc-send{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);
+  font-family:inherit;font-size:12px;font-weight:700;padding:9px 14px;border-radius:12px;cursor:pointer}
+.sc-send[disabled]{opacity:.55}
+.sc-st{font-size:10.5px;font-weight:600;color:var(--mut)}
+.sc-st.ok{color:var(--acc)}
+
 </style>
 </head>
 <body>
@@ -477,6 +503,7 @@ html[data-theme="light"] .row-auto{background:color-mix(in srgb,var(--acc) 14%,t
     </div>
     <div class="vhead"><h2>بعد كده</h2><span id="hnRest">—</span></div>
     <ul class="hq" id="homeQueue"></ul>
+    <div class="glass sc" id="syncCard" hidden></div>
   </section>
 
   <section class="view" id="view-road" hidden>
@@ -668,12 +695,12 @@ const STORE = (function(){
 /* المحفوظ = فروق بس: اللي علّمته، اللي مسحته، واللي ضفته.
    كده لو البنود في الملف اتغيّرت، التغيير بيبان على طول مش بيتغطى بحالة قديمة. */
 function loadState(){
-  const blank = {done:{}, doneAt:{}, hidden:[], added:{}, days:{}, gym:{}, skip:{}};
+  const blank = {done:{}, doneAt:{}, doneTs:{}, hidden:[], added:{}, days:{}, gym:{}, skip:{}};
   const raw = STORE.get(KEY);
   if(raw){
     try{
       const s = JSON.parse(raw);
-      return {done:s.done||{}, doneAt:s.doneAt||{}, hidden:s.hidden||[], added:s.added||{}, days:s.days||{}, gym:s.gym||{}, skip:s.skip||{}};
+      return {done:s.done||{}, doneAt:s.doneAt||{}, doneTs:s.doneTs||{}, hidden:s.hidden||[], added:s.added||{}, days:s.days||{}, gym:s.gym||{}, skip:s.skip||{}};
     }catch(e){ return blank; }
   }
   const old = STORE.get(OLDKEY);           /* ترحيل من النسخة القديمة */
@@ -770,6 +797,225 @@ function buildData(){
   return {colls: out};
 }
 let DATA = buildData();
+
+/* ---------- مزامنة التقدم مع التاني (Firebase Realtime Database عبر REST) ----------
+   الإعدادات: تتحط من برّه بمتغير window.MK_SYNC_CFG قبل ما الصفحة تشتغل،
+   أو تتكتب هنا في SYNC_DEF. لو db أو apiKey فاضيين، المزامنة كلها مقفولة
+   والصفحة بتشتغل زي ما هي بالظبط من غير أي طلب نت.
+   القواعد المطلوبة في Firebase:
+     {"rules": {"progress": {".read": true, ".write": "auth != null"}}} */
+const SYNC_DEF = {
+  db: 'https://metrakem-sync-default-rtdb.europe-west1.firebasedatabase.app',        /* مثال: https://metrakem-xxxx-default-rtdb.firebaseio.com */
+  apiKey: 'AIzaSyCacIYYyuxbUIv_BmXZDeoj-yXUHho6i_4',    /* Firebase Web API key (للتسجيل المجهول) */
+  me: 'mohamed',
+  peer: 'ahmed',
+  myName: 'محمد',
+  peerName: 'أحمد'
+};
+const SYNC = Object.assign({}, SYNC_DEF, (typeof window !== 'undefined' && window.MK_SYNC_CFG) ? window.MK_SYNC_CFG : {});
+const SYNC_ON = !!(SYNC.db && SYNC.apiKey && window.fetch);
+let PEER = null;              /* بيانات التاني زي ما وصلت */
+let SYNC_STATE = 'idle';      /* idle | sending | sent | failed */
+let SYNC_LAST = 0;
+let SYNC_TIMER = 0;
+let SYNC_ES = null;
+
+function syncBase(){ return String(SYNC.db).replace(/\/+$/, ''); }
+function syncTickedToday(){
+  const out = [];
+  ALL_IDS.forEach(cid => (DATA.colls[cid] || []).forEach(it => {
+    if(!it.done) return;
+    if((ST.doneAt || {})[it.id] !== DAY0) return;
+    out.push({id: it.id, at: (ST.doneTs && ST.doneTs[it.id]) || DAY0});
+  }));
+  out.sort((a, b) => (String(a.at) < String(b.at) ? -1 : 1));
+  return out;
+}
+function syncPayload(){
+  return {name: SYNC.me, date: DAY0, sentAt: new Date().toISOString(), items: syncTickedToday()};
+}
+function syncToken(){
+  const raw = STORE.get('metrakem.sync.tok');
+  if(raw){ try{ const o = JSON.parse(raw); if(o && o.t && o.exp > Date.now() + 60000) return Promise.resolve(o.t); }catch(e){} }
+  return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + encodeURIComponent(SYNC.apiKey),
+      {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({returnSecureToken:true})})
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('auth ' + r.status)))
+    .then(j => {
+      if(!j.idToken) throw new Error('no token');
+      const life = (parseInt(j.expiresIn || '3600', 10) - 120) * 1000;
+      STORE.set('metrakem.sync.tok', JSON.stringify({t: j.idToken, exp: Date.now() + life}));
+      return j.idToken;
+    });
+}
+function syncPush(manual){
+  if(!SYNC_ON) return Promise.resolve(false);
+  if(typeof navigator !== 'undefined' && navigator.onLine === false){
+    SYNC_STATE = 'failed'; paintSyncCard(); return Promise.resolve(false);
+  }
+  if(manual){ SYNC_STATE = 'sending'; paintSyncCard(); }
+  return syncToken().then(tok => {
+    const url = syncBase() + '/progress/' + encodeURIComponent(SYNC.me) + '/' + DAY0 + '.json?auth=' + encodeURIComponent(tok);
+    return fetch(url, {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(syncPayload())});
+  }).then(r => {
+    if(!r.ok) throw new Error('put ' + r.status);
+    SYNC_STATE = 'sent'; SYNC_LAST = Date.now(); paintSyncCard(); return true;
+  }).catch(() => {
+    SYNC_STATE = 'failed'; paintSyncCard(); return false;
+  });
+}
+function syncQueue(){
+  if(!SYNC_ON) return;
+  clearTimeout(SYNC_TIMER);
+  SYNC_TIMER = setTimeout(() => { syncPush(false); }, 1400);
+}
+function syncSetPath(root, path, val){
+  if(!path || path === '/') return (val === null || val === undefined) ? {} : val;
+  const parts = String(path).split('/').filter(Boolean);
+  if(!root || typeof root !== 'object') root = {};
+  let cur = root;
+  for(let i = 0; i < parts.length - 1; i++){
+    const k = parts[i];
+    if(!cur[k] || typeof cur[k] !== 'object') cur[k] = {};
+    cur = cur[k];
+  }
+  const last = parts[parts.length - 1];
+  if(val === null || val === undefined) delete cur[last]; else cur[last] = val;
+  return root;
+}
+function syncWatchPeer(){
+  const url = syncBase() + '/progress/' + encodeURIComponent(SYNC.peer) + '.json';
+  fetch(url).then(r => r.ok ? r.json() : null).then(j => { PEER = j || {}; paintSyncCard(); }).catch(() => {});
+  if(!window.EventSource) return;
+  try{
+    SYNC_ES = new EventSource(url);
+    SYNC_ES.addEventListener('put', ev => {
+      try{
+        const m = JSON.parse(ev.data);
+        if(!m || m.path === undefined) return;
+        PEER = syncSetPath(PEER || {}, m.path, m.data);
+        paintSyncCard();
+      }catch(e){}
+    });
+    SYNC_ES.addEventListener('patch', ev => {
+      try{
+        const m = JSON.parse(ev.data);
+        if(!m || m.path === undefined) return;
+        PEER = syncSetPath(PEER || {}, m.path, m.data);
+        paintSyncCard();
+      }catch(e){}
+    });
+  }catch(e){}
+}
+function syncItemTitle(id){
+  const f = (typeof BIDX !== 'undefined') ? BIDX[id] : null;
+  if(f && f.it && f.it.title){
+    const m = partOf(f.cid);
+    const sn = m ? m.s.name : '';
+    const pl = m ? m.p.label : '';
+    return f.it.title + (sn ? ' · ' + sn : '') + (pl && pl !== 'بنود الإنجليزي' && pl !== 'بنود الرياضة' ? ' · ' + pl : '');
+  }
+  return id;
+}
+function scCount(n){
+  if(!n) return 'مفيش بنود';
+  if(n === 1) return 'بند واحد';
+  if(n === 2) return 'بندين';
+  if(n >= 3 && n <= 10) return ['','','','تلات بنود','أربع بنود','خمس بنود','ست بنود','سبع بنود','تمن بنود','تسع بنود','عشر بنود'][n];
+  return ar(n) + ' بند';
+}
+function scLead(n){
+  if(n === 1) return 'ببند واحد';
+  if(n === 2) return 'ببندين';
+  if(n >= 3 && n <= 10) return ['','','','بتلات بنود','بأربع بنود','بخمس بنود','بست بنود','بسبع بنود','بتمن بنود','بتسع بنود','بعشر بنود'][n];
+  return 'بـ' + ar(n) + ' بند';
+}
+function scTime(ms){
+  const d = new Date(ms);
+  let h = d.getHours();
+  const ap = h < 12 ? 'ص' : 'م';
+  h = h % 12; if(h === 0) h = 12;
+  return ar(h) + ':' + ar(('0' + d.getMinutes()).slice(-2)) + ' ' + ap;
+}
+function scItemsHTML(items, emptyTxt){
+  if(!items || !items.length) return '<p class="sc-empty">' + emptyTxt + '</p>';
+  const shown = items.slice(0, 8);
+  return '<ul class="sc-items">' + shown.map(x => '<li>' + esc(syncItemTitle(x.id)) + '</li>').join('') + '</ul>'
+    + (items.length > 8 ? '<p class="sc-empty">و' + ar(items.length - 8) + ' كمان</p>' : '');
+}
+function scMyDays(){
+  const days = {};
+  Object.keys(ST.doneAt || {}).forEach(id => { days[ST.doneAt[id]] = true; });
+  return days;
+}
+function scSharedStreak(){
+  if(!PEER) return 0;
+  const mine = scMyDays();
+  const has = (k) => !!mine[k] && !!(PEER[k] && PEER[k].items && PEER[k].items.length);
+  const d = new Date(TODAY.getTime());
+  let n = 0;
+  if(!has(isoOf(d))) d.setDate(d.getDate() - 1);     /* النهاردة لسه ما كملش عند حد؟ نبدأ من إمبارح */
+  for(let i = 0; i < 400; i++){
+    if(!has(isoOf(d))) break;
+    n++; d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+function paintSyncCard(){
+  const el = document.getElementById('syncCard');
+  if(!el) return;
+  if(!SYNC_ON){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  const mine = syncTickedToday();
+  const p = PEER ? PEER[DAY0] : null;
+  const pItems = (p && p.items) ? p.items : null;
+  const pCount = pItems ? pItems.length : 0;
+  const leadMine = pItems && mine.length > pCount;
+  const leadPeer = pItems && pCount > mine.length;
+  const stk = scSharedStreak();
+
+  let st = 'لسه ما اتبعتش النهاردة', stCls = '';
+  if(SYNC_STATE === 'sending') st = 'بيتبعت…';
+  else if(SYNC_STATE === 'sent'){ st = 'اتبعت · ' + scTime(SYNC_LAST); stCls = ' ok'; }
+  else if(SYNC_STATE === 'failed') st = 'مش اتبعت — النت واقف، هيتبعت لوحده لما يرجع';
+
+  el.innerHTML =
+      '<div class="sc-h"><b>مسابقة</b><span>بتتصفّر كل يوم</span></div>'
+    + '<div class="sc-list">'
+    +   '<div class="sc-p' + (leadMine ? ' lead' : '') + '">'
+    +     '<div class="sc-hd"><span class="sc-av">م</span><b>' + esc(SYNC.myName) + '</b><em>' + scCount(mine.length) + '</em></div>'
+    +     scItemsHTML(mine, 'لسه ما علّمتش حاجة النهاردة')
+    +   '</div>'
+    +   '<div class="sc-p' + (leadPeer ? ' lead' : '') + '">'
+    +     '<div class="sc-hd"><span class="sc-av">أ</span><b>' + esc(SYNC.peerName) + '</b><em>' + (pItems ? scCount(pCount) : '—') + '</em></div>'
+    +     (pItems ? scItemsHTML(pItems, 'لسه ما علّمش حاجة النهاردة') : '<p class="sc-empty">لسه ما بعتش النهاردة</p>')
+    +   '</div>'
+    + '</div>'
+    + '<p class="sc-foot">'
+    +   (leadMine ? 'متقدم ' + scLead(mine.length - pCount) + ' · ' : '')
+    +   (leadPeer ? esc(SYNC.peerName) + ' متقدم ' + scLead(pCount - mine.length) + ' · ' : '')
+    +   (!leadMine && !leadPeer && pItems ? 'انتوا الاتنين على نفس العدد · ' : '')
+    +   (stk ? 'سلسلة مشتركة · ' + daysWord(stk) : 'لسه مفيش سلسلة مشتركة')
+    + '</p>'
+    + '<div class="sc-act"><button class="sc-send" type="button" id="scSend">ابعت تقدمي</button>'
+    +   '<span class="sc-st' + stCls + '" id="scSt">' + st + '</span></div>';
+}
+function initSync(){
+  if(!SYNC_ON) return;
+  try{ buildIdx(); }catch(e){}
+  paintSyncCard();
+  syncWatchPeer();
+  window.addEventListener('online', () => { if(SYNC_STATE !== 'sent') syncPush(false); });
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'visible' && SYNC_STATE !== 'sent' && syncTickedToday().length) syncPush(false);
+  });
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest ? ev.target.closest('#scSend') : null;
+  if(!b) return;
+  ev.preventDefault();
+  syncPush(true);
+});
+
 
 /* ---------- الحصص اللي بتدخل لوحدها (lessons.json) ----------
    الملف جوه نفس المجلد. كل سطر: { id, coll, title, on, n?, new?, badge? }
@@ -1091,7 +1337,7 @@ function paintTop(){
   document.getElementById('topPct').innerHTML = pc(o.pct) + ' خلص';
 }
 function paintAll(){
-  paintTop(); paintRoad(); paintBacklog(); paintGoals(); paintHome(); paintDays();
+  paintTop(); paintRoad(); paintBacklog(); paintGoals(); paintHome(); paintDays(); paintSyncCard();
 }
 
 /* ---------- rows (inside sheets) ---------- */
@@ -1174,7 +1420,8 @@ function setDone(cid, id, done){
   const items = DATA.colls[cid] || [];
   const it = items.find(x => x.id === id); if(!it) return null;
   it.done = done; ST.done[id] = done;
-  if(done) ST.doneAt[id] = DAY0; else delete ST.doneAt[id];
+  if(done){ ST.doneAt[id] = DAY0; (ST.doneTs = ST.doneTs || {})[id] = new Date().toISOString(); }
+  else { delete ST.doneAt[id]; if(ST.doneTs) delete ST.doneTs[id]; }
   save(); buzz(done ? 14 : 8);
   paintAll(); paintSheetCounts();
   const row = document.querySelector('.sheet .row[data-cid="'+cid+'"][data-id="'+CSS.escape(id)+'"]');
@@ -1182,6 +1429,7 @@ function setDone(cid, id, done){
     row.classList.toggle('done', done);
     const c = row.querySelector('.chk'); if(c) c.setAttribute('aria-pressed', done ? 'true' : 'false');
   }
+  syncQueue();
   return it;
 }
 
@@ -1491,6 +1739,7 @@ function paintDays(){
 /* ---------- boot ---------- */
 paintAll();
 loadLessons();
+initSync();
 
 const qp = new URLSearchParams(location.search);
 const savedTheme = STORE.get('metrakem.theme');
