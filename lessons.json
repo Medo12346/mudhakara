@@ -1,0 +1,82 @@
+{
+  "_howto": "لما حصة جديدة تنزل: زوّد سطر في lessons بنفس الشكل: id ثابت (مثال phy-sharh-26)، coll مفتاح الجزء، title اسم البند، n الرقم، on تاريخ النزول، و new:true لو عايز بادج «جت لوحدها» يظهر. ارفع الملف بس. لو البند موجود قبل كده مش هيتكرر وتعليمه مش هيتلمس.",
+  "lessons": [
+    {
+      "id": "phy-sharh-25",
+      "coll": "phy-sharh",
+      "title": "حصة ٢٥",
+      "on": "2026-12-12"
+    },
+    {
+      "id": "phy-hw-25",
+      "coll": "phy-hw",
+      "title": "حصة ٢٥",
+      "on": "2026-12-12"
+    },
+    {
+      "id": "phy-ex-25",
+      "coll": "phy-ex",
+      "title": "حصة ٢٥",
+      "on": "2026-12-12"
+    },
+    {
+      "id": "phy-misc-16",
+      "coll": "phy-misc",
+      "title": "حصة ١٦ · حل الامتحان"
+    },
+    {
+      "id": "ar-sharh-13",
+      "coll": "ar-sharh",
+      "title": "حصة ١٣"
+    },
+    {
+      "id": "ar-hw-13",
+      "coll": "ar-hw",
+      "title": "حصة ١٣"
+    },
+    {
+      "id": "ar-kayan-13",
+      "coll": "ar-kayan",
+      "title": "حصة ١٣"
+    },
+    {
+      "id": "kayan-prev-6",
+      "coll": "kayan-prev",
+      "title": "حصة ٦"
+    },
+    {
+      "id": "ar-rev-1",
+      "coll": "ar-rev",
+      "title": "مهمات · الجمعة ١١ ديسمبر"
+    },
+    {
+      "id": "chem-hw-c4l1",
+      "coll": "chem-hw",
+      "title": "باب ٤ · الحصة ١",
+      "on": "2026-12-10"
+    },
+    {
+      "id": "chem-m-c4l1",
+      "coll": "chem-m",
+      "title": "باب ٤ · الحصة ١",
+      "on": "2026-12-10"
+    },
+    {
+      "id": "chem-t-c4l1",
+      "coll": "chem-t",
+      "title": "باب ٤ · الحصة ١",
+      "on": "2026-12-10"
+    },
+    {
+      "id": "eng-6p2q",
+      "coll": "eng",
+      "title": "يونت ٦ بارت ٢ · حل",
+      "on": "2026-12-09"
+    },
+    {
+      "id": "sport-10hw",
+      "coll": "sport",
+      "title": "حصة ١٠ · واجب المدرّس (تفاضل)"
+    }
+  ]
+}

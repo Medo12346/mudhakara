@@ -420,6 +420,13 @@ html[data-theme="light"] .dy-r.done .dy-chk::before{box-shadow:none}
   display:block;min-height:6px;transition:height .5s ease}
 .wkb i.hi{background:var(--acc)}
 .wkf{margin:10px 0 0;font-size:11px;color:var(--mut);font-weight:600}
+
+/* الحصص اللي بتدخل لوحدها */
+.row-auto{display:inline-flex;margin-top:5px;font-size:10.5px;font-weight:600;line-height:1.5;
+  color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent);
+  border-radius:7px;padding:2px 7px;max-width:100%}
+html[data-theme="light"] .row-auto{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+
 </style>
 </head>
 <body>
@@ -763,6 +770,54 @@ function buildData(){
   return {colls: out};
 }
 let DATA = buildData();
+
+/* ---------- الحصص اللي بتدخل لوحدها (lessons.json) ----------
+   الملف جوه نفس المجلد. كل سطر: { id, coll, title, on, n?, new?, badge? }
+   coll: مفتاح الجزء زي phy-sharh أو ar-hw أو chem-m.
+   id: معرّف ثابت. لو البند موجود قبل كده مش بيتكرر، وتعليمه مش بيتلمس.
+   new: true → البادج «جت لوحدها · <المادة> <الرقم>» بيظهر جنبه.
+   badge: نص بديل للبادج لو عايز صيغة تانية.
+   لو الملف مش موجود أو مفيش نت، الصفحة بتشتغل عادي من غير أي حصص زيادة. */
+const LESSON_URL = 'lessons.json';
+function collSubjectName(cid){
+  const sub = SUBJECTS.find(x => x.parts.some(p => p.id === cid));
+  return sub ? sub.name : '';
+}
+function autoBadge(L){
+  const n = (L.n !== undefined && L.n !== null && L.n !== '') ? ar(L.n) : '';
+  const nm = collSubjectName(L.coll);
+  return 'جت لوحدها · ' + (nm + (n ? ' ' + n : '')).trim();
+}
+function applyLessons(list){
+  let touched = 0;
+  (list || []).forEach(L => {
+    if(!L || !L.coll || ALL_IDS.indexOf(L.coll) < 0) return;
+    const id = L.id || (L.coll + '-' + L.n);
+    if(!id) return;
+    if((ST.hidden || []).indexOf(id) >= 0) return;
+    const items = DATA.colls[L.coll] = DATA.colls[L.coll] || [];
+    const badge = L.new ? (L.badge || autoBadge(L)) : '';
+    const hit = items.find(x => x.id === id);
+    if(hit){ if(badge && hit.auto !== badge){ hit.auto = badge; touched++; } return; }
+    items.unshift({
+      id: id,
+      title: L.title || ('حصة ' + ar(L.n || '')),
+      on: L.on ? parseISO(L.on).getTime() : null,
+      done: (id in ST.done) ? !!ST.done[id] : false,
+      auto: badge || ''
+    });
+    touched++;
+  });
+  return touched;
+}
+function loadLessons(){
+  if(!window.fetch || location.protocol === 'file:') return;
+  fetch(LESSON_URL, {cache:'no-store'})
+    .then(r => r.ok ? r.json() : null)
+    .then(j => { if(j && applyLessons(j.lessons || []) > 0) paintAll(); })
+    .catch(() => {});
+}
+
 function save(){ STORE.set(KEY, JSON.stringify(ST)); }
 
 function stat(ids){
@@ -1045,7 +1100,8 @@ function rowHTML(cid, it){
   const ad = assignedDay(it.id);
   return '<div class="row'+(it.done?' done':'')+'" data-cid="'+cid+'" data-id="'+esc(it.id)+'">'
     + '<button class="chk" type="button" aria-pressed="'+(it.done?'true':'false')+'" aria-label="'+esc(it.title)+'">'+I.check+'</button>'
-    + '<div class="row-main"><div class="row-t">'+esc(it.title)+(ad?'<i class="dy-chip">النهاردة</i>':'')+'</div></div>'
+    + '<div class="row-main"><div class="row-t">'+esc(it.title)+(ad?'<i class="dy-chip">النهاردة</i>':'')+'</div>'
+    + (it.auto?'<span class="row-auto">'+esc(it.auto)+'</span>':'') + '</div>'
     + '<span class="row-chev" aria-hidden="true">›</span>'
     + '</div>';
 }
@@ -1434,6 +1490,7 @@ function paintDays(){
 
 /* ---------- boot ---------- */
 paintAll();
+loadLessons();
 
 const qp = new URLSearchParams(location.search);
 const savedTheme = STORE.get('metrakem.theme');

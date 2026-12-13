@@ -1,9 +1,10 @@
 /* متراكمي — service worker: يخزّن الصفحة كلها عشان تفتح من غير نت */
-const CACHE = 'metrakem-v8';
+const CACHE = 'metrakem-v9';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './lessons.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
@@ -29,6 +30,22 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
+
+  const url0 = new URL(req.url);
+
+  /* lessons.json: الشبكة الأول عشان أي حصة جديدة توصل، والكاش لو مفيش نت */
+  if (url0.pathname.endsWith('/lessons.json')) {
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy));
+          return res;
+        })
+        .catch(() => caches.match(req).then(hit => hit || new Response('{"lessons":[]}', {headers:{'Content-Type':'application/json'}})))
+    );
+    return;
+  }
 
   /* فتح الصفحة: جرّب الشبكة الأول عشان أي تحديث يوصلك، ولو مفيش نت هاتها من الكاش */
   if (req.mode === 'navigate') {
