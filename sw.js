@@ -1,5 +1,5 @@
 /* متراكمي — service worker: يخزّن الصفحة كلها عشان تفتح من غير نت */
-const CACHE = 'metrakem-v5';
+const CACHE = 'metrakem-v7';
 const ASSETS = [
   './',
   './index.html',
