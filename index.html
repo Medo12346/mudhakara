@@ -283,6 +283,68 @@ html[data-theme="light"] .tabs{background:rgba(255,255,255,.66)}
   border:1px solid color-mix(in srgb,var(--acc) 24%,transparent)}
 .store-note[hidden]{display:none}
 
+
+/* ---------- أيامي · خط الزمن ---------- */
+#view-days{padding-bottom:6px}
+.dy-tl{position:relative;padding:4px 0 6px}
+.dy-tl::before{content:'';position:absolute;inset-inline-end:5px;top:14px;bottom:22px;width:1px;background:var(--line)}
+.dy-node{position:relative;padding-inline-end:26px;margin:0 0 10px}
+.dy-node::before{content:'';position:absolute;inset-inline-end:0;top:15px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--line);box-sizing:border-box}
+.dy-node.today::before{border-color:var(--acc)}
+.dy-node.open::before{border-color:var(--acc);background:var(--acc)}
+.dy-node.past .dy-h b{color:var(--ink2)}
+.dy-node.fut{opacity:.45}
+.dy-node:not(.open){cursor:pointer}
+.dy-h{display:flex;align-items:baseline;gap:9px;min-height:32px;padding:6px 0}
+.dy-h b{font-size:13.5px;font-weight:700}
+.dy-h span{margin-inline-start:auto;font-size:11px;font-weight:600;color:var(--mut)}
+.dy-node.open .dy-h span{color:var(--acc)}
+.dy-card{padding:14px 15px 12px;margin-top:2px}
+.dy-top{display:flex;align-items:center;gap:13px;padding:0 0 10px;border-bottom:1px solid var(--line2)}
+.dy-ring-svg{transform:rotate(-90deg);flex:none;display:block}
+.dy-ring-bg{stroke:var(--line)}
+.dy-ring-fg{stroke:var(--acc)}
+.dy-num b{display:block;font-size:21px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.dy-num span{display:block;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:2px}
+.dy-r{display:flex;align-items:center;min-height:50px;border-bottom:1px solid var(--line2)}
+.dy-r:last-of-type{border-bottom:0}
+.dy-chk{position:relative;width:44px;height:44px;flex:none;border:0;background:transparent;color:transparent;cursor:pointer;
+  display:grid;place-items:center;border-radius:14px;margin-inline-start:-11px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.dy-chk::before{content:'';position:absolute;width:22px;height:22px;border-radius:7px;
+  border:1.5px solid var(--line);background:transparent;transition:background .2s,border-color .2s}
+.dy-chk svg{position:relative;z-index:1;width:12px;height:12px}
+.dy-r.done .dy-chk{color:var(--acc-ink)}
+.dy-r.done .dy-chk::before{background:var(--acc);border-color:var(--acc);
+  box-shadow:0 0 9px color-mix(in srgb,var(--acc) 40%,transparent)}
+html[data-theme="light"] .dy-r.done .dy-chk::before{box-shadow:none}
+.dy-rt{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.5;margin-inline-start:11px}
+.dy-tt{display:block}
+.dy-r.done .dy-tt{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+.dy-rt em{display:block;font-style:normal;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:2px}
+.dy-chip{display:inline-block;font-style:normal;font-size:9.5px;font-weight:700;color:var(--acc);margin-inline-start:7px;
+  padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--acc) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc) 26%,transparent);vertical-align:1px}
+.dy-x{width:44px;height:44px;flex:none;border:0;background:transparent;color:var(--mut);font-size:16px;line-height:1;
+  cursor:pointer;border-radius:14px;margin-inline-end:-11px}
+.dy-empty{margin:13px 0 4px;font-size:11.5px;color:var(--mut);font-weight:600;text-align:center}
+.dy-add{width:100%;min-height:46px;margin-top:10px;border:1px dashed var(--line);border-radius:15px;background:transparent;
+  color:var(--acc);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+  gap:7px;cursor:pointer}
+.dy-form{display:flex;gap:8px;margin-top:9px}
+.dy-form[hidden]{display:none}
+.dy-form input{flex:1;min-width:0;height:46px;border-radius:15px;border:1px solid var(--line);background:var(--glass2);
+  color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:600;padding:0 12px;outline:none}
+.dy-form input:focus{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.dy-form button{height:46px;padding:0 16px;border-radius:15px;border:0;background:var(--acc);color:var(--acc-ink);
+  font-size:12.5px;font-weight:700;cursor:pointer}
+.dy-add[hidden]{display:none}
+.row-chev{flex:none;color:var(--mut);font-size:15px;line-height:1;padding-inline-start:2px;opacity:.7}
+.row .dy-chip{margin-inline-start:8px;vertical-align:2px}
+.sh-assign{width:100%;height:46px;border-radius:14px;margin-top:8px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--acc) 34%,transparent);background:transparent;
+  color:var(--acc);font-size:12.5px;font-weight:700}
 </style>
 </head>
 <body>
@@ -367,12 +429,20 @@ html[data-theme="light"] .tabs{background:rgba(255,255,255,.66)}
       <p class="hint">هينسخ ملخّص تقدّمك كنص، وتبعته في الشات.</p>
     </div>
   </section>
+  <section class="view" id="view-days" hidden>
+    <div class="vhead"><h2>أيامي</h2><span id="daysMeta">—</span></div>
+    <div class="dy-tl" id="daysTl"></div>
+  </section>
 </main>
 
 <nav class="tabs" role="tablist" aria-label="أقسام">
   <button class="tab on" type="button" data-tab="today" role="tab" aria-selected="true" aria-label="بند واحد">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5.2"/><path d="m8.4 12.2 2.7 2.7 4.6-5.1"/></svg></span>
     <span class="lbl">بند</span>
+  </button>
+  <button class="tab" type="button" data-tab="days" role="tab" aria-selected="false" aria-label="أيامي">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.4" width="16.8" height="15" rx="4"/><path d="M8 3.4v3.4M16 3.4v3.4M3.6 10.4h16.8"/></svg></span>
+    <span class="lbl">أيامي</span>
   </button>
   <button class="tab" type="button" data-tab="road" role="tab" aria-selected="false" aria-label="الطريق">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.2" cy="17.8" r="2.3"/><circle cx="17.8" cy="6.2" r="2.3"/><path d="M8.5 17.8h3.2c3.6 0 1.2-11.6 4.6-11.6"/></svg></span>
@@ -494,12 +564,12 @@ const STORE = (function(){
 /* المحفوظ = فروق بس: اللي علّمته، اللي مسحته، واللي ضفته.
    كده لو البنود في الملف اتغيّرت، التغيير بيبان على طول مش بيتغطى بحالة قديمة. */
 function loadState(){
-  const blank = {done:{}, hidden:[], added:{}};
+  const blank = {done:{}, hidden:[], added:{}, days:{}, gym:{}};
   const raw = STORE.get(KEY);
   if(raw){
     try{
       const s = JSON.parse(raw);
-      return {done:s.done||{}, hidden:s.hidden||[], added:s.added||{}};
+      return {done:s.done||{}, hidden:s.hidden||[], added:s.added||{}, days:s.days||{}, gym:s.gym||{}};
     }catch(e){ return blank; }
   }
   const old = STORE.get(OLDKEY);           /* ترحيل من النسخة القديمة */
@@ -693,14 +763,18 @@ function paintTop(){
   document.getElementById('topPct').innerHTML = pc(o.pct) + ' خلص';
 }
 function paintAll(){
-  paintTop(); paintRoad(); paintMosaic(); paintGoals(); paintPlayer();
+  paintTop(); paintRoad(); paintMosaic(); paintGoals(); paintPlayer(); paintDays();
 }
 
 /* ---------- rows (inside sheets) ---------- */
+const ICAL = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.4" width="16.8" height="15" rx="4"/><path d="M8 3.4v3.4M16 3.4v3.4M3.6 10.4h16.8"/><path d="M12 13.4v4.6M9.7 15.7h4.6"/></svg>';
 function rowHTML(cid, it){
+  const ad = assignedDay(it.id);
   return '<div class="row'+(it.done?' done':'')+'" data-cid="'+cid+'" data-id="'+esc(it.id)+'">'
     + '<button class="chk" type="button" aria-pressed="'+(it.done?'true':'false')+'" aria-label="'+esc(it.title)+'">'+I.check+'</button>'
-    + '<div class="row-main"><div class="row-t">'+esc(it.title)+'</div></div></div>';
+    + '<div class="row-main"><div class="row-t">'+esc(it.title)+(ad?'<i class="dy-chip">النهاردة</i>':'')+'</div></div>'
+    + '<span class="row-chev" aria-hidden="true">›</span>'
+    + '</div>';
 }
 function partHTML(p){
   const items = DATA.colls[p.id] || [];
@@ -744,6 +818,8 @@ function openItem(cid, id){
         ? '<button class="sh-back" data-unmark="1">رجّعه فاضل</button>'
         : '<button class="sh-go" data-mark="1">خلّصته</button><button class="sh-back" data-close="1">سيبه</button>')
     + '</div>'
+    + '<button class="sh-assign" data-assign-sheet="1">'
+    + (assignedDay(id) ? 'شيلها من أيامي' : 'حطها في أيامي النهاردة') + '</button>'
     + '<button class="sh-del" data-del="1">امسح البند من القايمة</button>';
   document.getElementById('sheet').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -770,10 +846,6 @@ function setDone(cid, id, done){
   const it = items.find(x => x.id === id); if(!it) return null;
   it.done = done; ST.done[id] = done; save(); buzz(done ? 14 : 8);
   paintAll(); paintSheetCounts();
-  if(ST.hidden.indexOf(id) < 0) ST.hidden.push(id);
-  delete ST.done[id];
-  ST.added[cid] = (ST.added[cid] || []).filter(x => x.id !== id);
-  save();
   const row = document.querySelector('.sheet .row[data-cid="'+cid+'"][data-id="'+CSS.escape(id)+'"]');
   if(row){
     row.classList.toggle('done', done);
@@ -784,6 +856,9 @@ function setDone(cid, id, done){
 
 function removeItem(cid, id){
   DATA.colls[cid] = (DATA.colls[cid] || []).filter(x => x.id !== id);
+  if(ST.hidden.indexOf(id) < 0) ST.hidden.push(id);
+  delete ST.done[id];
+  ST.added[cid] = (ST.added[cid] || []).filter(x => x.id !== id);
   save(); buzz(18); paintAll(); paintSheetCounts();
   const row = document.querySelector('.sheet .row[data-cid="'+cid+'"][data-id="'+CSS.escape(id)+'"]');
   if(row) row.remove();
@@ -855,13 +930,191 @@ function applyTheme(t){
   if(m) m.setAttribute('content', t === 'dark' ? '#0B0D0C' : '#EEF2F0');
 }
 
+
+/* =====================================================================
+   ▼ أيامي — خط الزمن: يوم ورا يوم، كل يوم قايمته لوحده
+   ===================================================================== */
+const WDF = ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const MOF = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const GYM_DAYS = [0,1,2,4,5];   /* الأحد والاتنين والتلات والخميس والجمعة */
+
+function isoOf(d){ return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+const DAY0 = isoOf(TODAY);
+let DAYSEL = DAY0, DYADD = false, DYTXT = '';
+
+function weekOf(k){
+  const d = parseISO(k), s = new Date(d.getTime());
+  s.setDate(s.getDate() - ((s.getDay() + 1) % 7));   /* الأسبوع يبدأ السبت */
+  const out = [];
+  for(let i = 0; i < 7; i++){ const x = new Date(s.getTime()); x.setDate(x.getDate() + i); out.push(x); }
+  return out;
+}
+
+/* فهرس بنود المتراكم: من الـid للبند وللمادة بتاعته */
+let BIDX = {};
+function buildIdx(){
+  BIDX = {};
+  Object.keys(DATA.colls).forEach(cid => (DATA.colls[cid] || []).forEach(it => { BIDX[it.id] = {cid:cid, it:it}; }));
+}
+function whereOf(id){
+  const f = BIDX[id]; if(!f) return null;
+  const m = partOf(f.cid);
+  return {cid:f.cid, it:f.it, sname:m ? m.s.name : '', plabel:m ? m.p.label : ''};
+}
+function assignedDay(refId){
+  const keys = Object.keys(ST.days || {});
+  for(let i = 0; i < keys.length; i++){
+    if((ST.days[keys[i]] || []).some(x => x.ref === refId)) return keys[i];
+  }
+  return null;
+}
+
+function dayItems(k){
+  const out = [], d = parseISO(k);
+  if(GYM_DAYS.indexOf(d.getDay()) >= 0)
+    out.push({kind:'gym', id:'gym', title:'الجيم', label:'روتين ثابت · حِمل', done:!!(ST.gym[k])});
+  (ST.days[k] || []).forEach(it => {
+    if(it.ref){
+      const w = whereOf(it.ref);
+      if(!w) return;
+      out.push({kind:'ref', id:it.id, ref:it.ref, cid:w.cid, title:w.it.title,
+                label:w.sname + ' · ' + w.plabel, done:!!w.it.done});
+    } else {
+      out.push({kind:'own', id:it.id, title:it.title, label:'', done:!!it.done});
+    }
+  });
+  return out;
+}
+function dayStat(k){ const l = dayItems(k); return {done:l.filter(x => x.done).length, total:l.length, list:l}; }
+
+function dayToggle(it, k){
+  if(it.kind === 'gym'){ ST.gym[k] = !ST.gym[k]; save(); buzz(10); paintAll(); return; }
+  if(it.kind === 'ref'){ setDone(it.cid, it.ref, !it.done); return; }   /* setDone بيحفظ وبيعيد الرسم */
+  const real = (ST.days[k] || []).find(x => x.id === it.id);
+  if(real){ real.done = !real.done; save(); buzz(10); paintAll(); }
+}
+function dayDrop(it, k){
+  ST.days[k] = (ST.days[k] || []).filter(x => x.id !== it.id);
+  save(); buzz(16); paintAll();
+  toast(it.kind === 'ref' ? 'اتشالت من اليوم، ولسه في المتراكم' : 'اتمسحت من اليوم');
+}
+function assignToday(refId){
+  const list = ST.days[DAY0] = ST.days[DAY0] || [];
+  const i = list.findIndex(x => x.ref === refId);
+  if(i >= 0){ list.splice(i, 1); save(); paintAll(); toast('اتشالت من النهاردة، ولسه في المتراكم'); }
+  else { list.push({id:'dy-' + Date.now().toString(36), ref:refId}); save(); paintAll(); toast('بقت في النهاردة'); }
+}
+function addDayItem(k, title){
+  if(!title) return;
+  (ST.days[k] = ST.days[k] || []).push({id:'dy-' + Date.now().toString(36) + Math.random().toString(36).slice(2,5),
+    title:title, done:false});
+  save(); buzz(10); paintAll();
+}
+
+function ringSVG(p){
+  const R = 26, C = 2 * Math.PI * R, len = (C * p / 100).toFixed(1);
+  return '<svg class="dy-ring-svg" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">'
+    + '<circle class="dy-ring-bg" cx="32" cy="32" r="' + R + '" fill="none" stroke-width="7"/>'
+    + (p > 0 ? '<circle class="dy-ring-fg" cx="32" cy="32" r="' + R + '" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + len + ' ' + C.toFixed(1) + '"/>' : '')
+    + '</svg>';
+}
+
+function dayRowHTML(it, k){
+  const chip = (it.kind === 'ref' && k === DAY0) ? '<i class="dy-chip">لنهاردة</i>' : '';
+  const sub = (it.label || chip) ? '<em>' + esc(it.label) + chip + '</em>' : '';
+  const x = it.kind === 'gym' ? ''
+    : '<button class="dy-x" type="button" data-dyk="' + k + '" data-dyid="' + esc(it.id) + '" aria-label="' +
+      (it.kind === 'ref' ? 'شيلها من اليوم' : 'امسحها') + '">×</button>';
+  return '<div class="dy-r' + (it.done ? ' done' : '') + '" data-dyk="' + k + '" data-dyid="' + esc(it.id) + '" data-kind="' + it.kind + '">'
+    + '<button class="dy-chk" type="button" aria-pressed="' + (it.done ? 'true' : 'false') + '" aria-label="' + esc(it.title) + '">' + I.check + '</button>'
+    + '<div class="dy-rt"><span class="dy-tt">' + esc(it.title) + '</span>' + sub + '</div>' + x + '</div>';
+}
+
+function paintDays(){
+  const tl = document.getElementById('daysTl');
+  if(!tl) return;
+  buildIdx();
+  const week = weekOf(DAYSEL);
+  let html = '';
+  week.forEach(d => {
+    const k = isoOf(d), st = dayStat(k);
+    const isToday = k === DAY0, isPast = k < DAY0, isOpen = k === DAYSEL;
+    const head = '<div class="dy-h"><b>' + WDF[d.getDay()] + ' ' + ar(d.getDate()) + ' ' + MOF[d.getMonth()] + '</b>'
+      + '<span>' + (isToday ? 'النهاردة'
+          : (isPast ? (st.total ? ar(st.done) + ' من ' + ar(st.total) : 'فاضي') : '')) + '</span></div>';
+    if(!isOpen){
+      html += '<section class="dy-node' + (isPast ? ' past' : ' fut') + (isToday ? ' today' : '') + '" data-dyk="' + k + '">' + head + '</section>';
+      return;
+    }
+    const p = pctOf(st.done, st.total);
+    html += '<section class="dy-node open' + (isPast ? ' past' : '') + (isToday ? ' today' : '') + '" data-dyk="' + k + '">' + head
+      + '<div class="glass dy-card">'
+      + '<div class="dy-top">' + ringSVG(p)
+      + '<div class="dy-num"><b>' + ar(st.done) + ' من ' + ar(st.total) + '</b><span>خلصوا في اليوم ده</span></div></div>'
+      + (st.list.length ? st.list.map(it => dayRowHTML(it, k)).join('') : '<p class="dy-empty">مفيش حاجة متسجلة في اليوم ده</p>')
+      + '<button class="dy-add" type="button" data-dyadd="1"' + (DYADD ? ' hidden' : '') + '>' + I.plus + ' ضيف حاجة</button>'
+      + '<form class="dy-form" data-dyk="' + k + '"' + (DYADD ? '' : ' hidden') + '>'
+      + '<input type="text" value="' + esc(DYTXT) + '" placeholder="مثال: مراجعة عربي ساعة" aria-label="اسم الحاجة الجديدة">'
+      + '<button type="submit">ضيف</button></form>'
+      + '</div></section>';
+  });
+  tl.innerHTML = html;
+  const a = week[0], b = week[6];
+  document.getElementById('daysMeta').textContent = a.getMonth() === b.getMonth()
+    ? ar(a.getDate()) + '–' + ar(b.getDate()) + ' ' + MOF[b.getMonth()]
+    : ar(a.getDate()) + ' ' + MOF[a.getMonth()] + ' – ' + ar(b.getDate()) + ' ' + MOF[b.getMonth()];
+  if(DYADD){
+    const inp = tl.querySelector('.dy-form input');
+    if(inp){ try{ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }catch(e){} }
+  }
+}
+
+(function(){
+  const view = document.getElementById('view-days');
+  if(!view) return;
+  view.addEventListener('click', e => {
+    const x = e.target.closest('.dy-x');
+    if(x){
+      const k = x.dataset.dyk, it = dayItems(k).find(v => v.id === x.dataset.dyid);
+      if(it) dayDrop(it, k);
+      return;
+    }
+    const chk = e.target.closest('.dy-chk');
+    if(chk){
+      const r = chk.closest('.dy-r'), k = r.dataset.dyk;
+      const it = dayItems(k).find(v => v.id === r.dataset.dyid);
+      if(it) dayToggle(it, k);
+      return;
+    }
+    if(e.target.closest('[data-dyadd]')){ DYADD = true; paintDays(); return; }
+    const node = e.target.closest('.dy-node');
+    if(node && !e.target.closest('.dy-card')){
+      DAYSEL = node.dataset.dyk; DYADD = false; DYTXT = ''; buzz(6); paintDays();
+    }
+  });
+  view.addEventListener('submit', e => {
+    const f = e.target.closest('.dy-form'); if(!f) return;
+    e.preventDefault();
+    const inp = f.querySelector('input'), t = (inp.value || '').trim();
+    if(!t) return;
+    DYADD = false; DYTXT = '';
+    addDayItem(f.dataset.dyk, t);
+  });
+  view.addEventListener('input', e => { if(e.target.matches('.dy-form input')) DYTXT = e.target.value; });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && DYADD){ DYADD = false; DYTXT = ''; paintDays(); }
+  });
+  const tab = document.querySelector('.tab[data-tab="days"]');
+  if(tab) tab.addEventListener('click', () => { DAYSEL = DAY0; DYADD = false; DYTXT = ''; paintDays(); });
+})();
+
 /* ---------- boot ---------- */
 paintAll();
 
 const qp = new URLSearchParams(location.search);
 const savedTheme = STORE.get('metrakem.theme');
 applyTheme(qp.get('theme') === 'light' ? 'light' : (qp.get('theme') === 'dark' ? 'dark' : (savedTheme === 'light' ? 'light' : 'dark')));
-showView(['today','road','mosaic','goals'].includes(qp.get('view')) ? qp.get('view') : 'today');
+showView(['today','road','mosaic','goals','days'].includes(qp.get('view')) ? qp.get('view') : 'today');
 if(!STORE.ok){
   const n = document.getElementById('storeNote');
   if(n) n.hidden = false;
@@ -898,6 +1151,7 @@ document.addEventListener('click', e => {
   if(SHEET && SHEET.kind === 'item'){
     if(e.target.closest('[data-mark]')){ setDone(SHEET.cid, SHEET.id, true); toast('تم · علّمته خلص'); closeSheet(); return; }
     if(e.target.closest('[data-unmark]')){ setDone(SHEET.cid, SHEET.id, false); toast('رجّعته فاضل'); closeSheet(); return; }
+    if(e.target.closest('[data-assign-sheet]')){ assignToday(SHEET.id); closeSheet(); return; }
     if(e.target.closest('[data-del]')){
       const id = SHEET.id, cid = SHEET.cid;
       removeItem(cid, id); toast('اتمسح من القايمة'); closeSheet(); return;
@@ -912,6 +1166,8 @@ document.addEventListener('click', e => {
     if(it) setDone(row.dataset.cid, it.id, !it.done);
     return;
   }
+  const rw = e.target.closest('.sheet .row');
+  if(rw){ openItem(rw.dataset.cid, rw.dataset.id); return; }
   const ph = e.target.closest('.part-head');
   if(ph){ const p = ph.closest('.part'); p.dataset.open = p.dataset.open === 'false' ? 'true' : 'false'; return; }
   const ab = e.target.closest('.add-btn');
